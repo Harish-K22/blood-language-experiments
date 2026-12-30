@@ -1,0 +1,418 @@
+{
+ "facts": {
+  "blood": "blood 0.0.28 (#de7e0ab5, store vintage #b6a0044a)",
+  "rustc": "rustc 1.75.0 (82e1608df 2023-12-21) (built from a source tarball)",
+  "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0",
+  "clang": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+  "python": "Python 3.12.3",
+  "loadavg_start": 0.1474609375,
+  "cpus": 16,
+  "cpu": "AMD Ryzen 7 5800H with Radeon Graphics",
+  "kernel": "5.15.167.4-microsoft-standard-WSL2",
+  "differential_agree": "13/13",
+  "loadavg_end": 0.2158203125
+ },
+ "rows": [
+  {
+   "step": "build",
+   "impl": "rust-naive",
+   "ok": false,
+   "wall_ms": 62,
+   "rc": 1,
+   "diag": "E0502",
+   "msg": "cannot borrow `*c` as mutable because it is also borrowed as immutable"
+  },
+  {
+   "step": "build",
+   "impl": "rust-clone",
+   "ok": true,
+   "wall_ms": 350,
+   "rc": 0,
+   "bytes": 13287720
+  },
+  {
+   "step": "test",
+   "impl": "rust-clone",
+   "ok": true,
+   "wall_ms": 3,
+   "detail": [
+    "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+   ]
+  },
+  {
+   "step": "build",
+   "impl": "rust-split",
+   "ok": true,
+   "wall_ms": 334,
+   "rc": 0,
+   "bytes": 13287816
+  },
+  {
+   "step": "test",
+   "impl": "rust-split",
+   "ok": true,
+   "wall_ms": 2,
+   "detail": [
+    "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+   ]
+  },
+  {
+   "step": "build",
+   "impl": "blood",
+   "ok": true,
+   "wall_ms": 940,
+   "rc": 0,
+   "bytes": 252248
+  },
+  {
+   "step": "test",
+   "impl": "blood",
+   "ok": true,
+   "wall_ms": 850,
+   "detail": [
+    "ok listed=0 picked=5 executed=5 passed=5 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "step": "test-seeds-200",
+   "impl": "blood",
+   "ok": true,
+   "wall_ms": 280,
+   "detail": [
+    "  pass cases=200",
+    "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "step": "size",
+   "impl": "rust-clone",
+   "bytes_raw": 13287720,
+   "bytes_stripped": 403864
+  },
+  {
+   "step": "size",
+   "impl": "rust-split",
+   "bytes_raw": 13287816,
+   "bytes_stripped": 403864
+  },
+  {
+   "step": "size",
+   "impl": "blood",
+   "bytes_raw": 252248,
+   "bytes_stripped": 252248
+  },
+  {
+   "step": "differential",
+   "case": "empty",
+   "bytes_in": 0,
+   "floor": 10,
+   "agree": true,
+   "rcs": {
+    "rust-clone": 0,
+    "rust-split": 0,
+    "blood": 0
+   },
+   "out_bytes": 12
+  },
+  {
+   "step": "differential",
+   "case": "one",
+   "bytes_in": 7,
+   "floor": 10,
+   "agree": true,
+   "rcs": {
+    "rust-clone": 0,
+    "rust-split": 0,
+    "blood": 0
+   },
+   "out_bytes": 20
+  },
+  {
+   "step": "differential",
+   "case": "blank-only",
+   "bytes_in": 2,
+   "floor": 10,
+   "agree": true,
+   "rcs": {
+    "rust-clone": 0,
+    "rust-split": 0,
+    "blood": 0
+   },
+   "out_bytes": 12
+  },
+  {
+   "step": "differential",
+   "case": "no-trailing-nl",
+   "bytes_in": 7,
+   "floor": 5,
+   "agree": true,
+   "rcs": {
+    "rust-clone": 0,
+    "rust-split": 0,
+    "blood": 0
+   },
+   "out_bytes": 20
+  },
+  {
+   "step": "differential",
+   "case": "floor-0",
+   "bytes_in": 2982,
+   "floor": 0,
+   "agree": true,
+   "rcs": {
+    "rust-clone": 0,
+    "rust-split": 0,
+    "blood": 0
+   },
+   "out_bytes": 2990
+  },
+  {
+   "step": "differential",
+   "case": "floor-50",
+   "bytes_in": 44757,
+   "floor": 50,
+   "agree": true,
+   "rcs": {
+    "rust-clone": 0,
+    "rust-split": 0,
+    "blood": 0
+   },
+   "out_bytes": 45015
+  },
+  {
+   "step": "differential",
+   "case": "floor-1e6",
+   "bytes_in": 7469,
+   "floor": 1000000,
+   "agree": true,
+   "rcs": {
+    "rust-clone": 0,
+    "rust-split": 0,
+    "blood": 0
+   },
+   "out_bytes": 10014
+  },
+  {
+   "step": "differential",
+   "case": "big-20000",
+   "bytes_in": 298379,
+   "floor": 10,
+   "agree": true,
+   "rcs": {
+    "rust-clone": 0,
+    "rust-split": 0,
+    "blood": 0
+   },
+   "out_bytes": 300015
+  },
+  {
+   "step": "differential",
+   "case": "bad-no-comma",
+   "bytes_in": 6,
+   "floor": 10,
+   "agree": true,
+   "rcs": {
+    "rust-clone": 2,
+    "rust-split": 2,
+    "blood": 2
+   },
+   "out_bytes": 0
+  },
+  {
+   "step": "differential",
+   "case": "bad-negative",
+   "bytes_in": 9,
+   "floor": 10,
+   "agree": true,
+   "rcs": {
+    "rust-clone": 2,
+    "rust-split": 2,
+    "blood": 2
+   },
+   "out_bytes": 0
+  },
+  {
+   "step": "differential",
+   "case": "bad-overflow",
+   "bytes_in": 26,
+   "floor": 10,
+   "agree": true,
+   "rcs": {
+    "rust-clone": 2,
+    "rust-split": 2,
+    "blood": 2
+   },
+   "out_bytes": 0
+  },
+  {
+   "step": "differential",
+   "case": "bad-text",
+   "bytes_in": 4,
+   "floor": 10,
+   "agree": true,
+   "rcs": {
+    "rust-clone": 2,
+    "rust-split": 2,
+    "blood": 2
+   },
+   "out_bytes": 0
+  },
+  {
+   "step": "differential",
+   "case": "utf8-names",
+   "bytes_in": 18,
+   "floor": 10,
+   "agree": true,
+   "rcs": {
+    "rust-clone": 0,
+    "rust-split": 0,
+    "blood": 0
+   },
+   "out_bytes": 31
+  },
+  {
+   "step": "allocs",
+   "corpus": "short-labels",
+   "impl": "rust-clone",
+   "stderr": "allocs=64153"
+  },
+  {
+   "step": "allocs",
+   "corpus": "short-labels",
+   "impl": "rust-split",
+   "stderr": "allocs=44153"
+  },
+  {
+   "step": "allocs",
+   "corpus": "short-labels",
+   "impl": "blood",
+   "stderr": "allocs=25 lines=20000"
+  },
+  {
+   "step": "allocs",
+   "corpus": "long-labels",
+   "impl": "rust-clone",
+   "stderr": "allocs=64123"
+  },
+  {
+   "step": "allocs",
+   "corpus": "long-labels",
+   "impl": "rust-split",
+   "stderr": "allocs=44123"
+  },
+  {
+   "step": "allocs",
+   "corpus": "long-labels",
+   "impl": "blood",
+   "stderr": "allocs=22074 lines=20000"
+  },
+  {
+   "step": "run-100k-rows",
+   "impl": "rust-clone",
+   "median_ms": 27.23,
+   "min_ms": 26.69,
+   "max_ms": 37.3,
+   "maxrss_kib": 18884
+  },
+  {
+   "step": "run-100k-rows",
+   "impl": "rust-split",
+   "median_ms": 25.38,
+   "min_ms": 25.18,
+   "max_ms": 37.34,
+   "maxrss_kib": 18900
+  },
+  {
+   "step": "run-100k-rows",
+   "impl": "blood",
+   "median_ms": 20.09,
+   "min_ms": 18.45,
+   "max_ms": 25.92,
+   "maxrss_kib": 15572
+  },
+  {
+   "step": "dev-loop-leaf-edit",
+   "impl": "rust-clone",
+   "verb": "check",
+   "median_ms": 53,
+   "runs": [
+    69,
+    53,
+    52
+   ]
+  },
+  {
+   "step": "dev-loop-leaf-edit",
+   "impl": "blood",
+   "verb": "check",
+   "median_ms": 65,
+   "runs": [
+    166,
+    65,
+    51
+   ]
+  },
+  {
+   "step": "dev-loop-leaf-edit-tests",
+   "impl": "rust-clone(rustc --test + run)",
+   "ok": true,
+   "wall_ms": 382
+  },
+  {
+   "step": "dev-loop-leaf-edit-tests",
+   "impl": "blood test",
+   "ok": true,
+   "wall_ms": 144
+  },
+  {
+   "step": "dev-loop-core-edit",
+   "impl": "rust-clone",
+   "verb": "check",
+   "median_ms": 48,
+   "runs": [
+    49,
+    48,
+    48
+   ]
+  },
+  {
+   "step": "dev-loop-core-edit",
+   "impl": "blood",
+   "verb": "check",
+   "median_ms": 27,
+   "runs": [
+    56,
+    26,
+    27
+   ]
+  },
+  {
+   "step": "dev-loop-core-edit-tests",
+   "impl": "rust-clone(rustc --test + run)",
+   "ok": true,
+   "wall_ms": 422
+  },
+  {
+   "step": "dev-loop-core-edit-tests",
+   "impl": "blood test",
+   "ok": true,
+   "wall_ms": 439
+  },
+  {
+   "step": "annotations",
+   "impl": "rust-clone",
+   "lifetime_params": 0,
+   "view_keywords": 0,
+   "mut_markers": 33,
+   "loc": 164
+  },
+  {
+   "step": "annotations",
+   "impl": "blood",
+   "lifetime_params": 0,
+   "view_keywords": 0,
+   "mut_markers": 5,
+   "loc": 65
+  }
+ ]
+}

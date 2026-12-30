@@ -1,0 +1,56 @@
+=================================================================
+==27394==ERROR: AddressSanitizer: heap-use-after-free on address 0x503000000040 at pc 0x55ff50f8a3f9 bp 0x7ffe97cb0f80 sp 0x7ffe97cb0f70
+READ of size 1 at 0x503000000040 thread T0
+    #0 0x55ff50f8a3f8 in main /home/user/blood-lab/out/hazards/cases/r4_heap_use_after_free/c/main.c:9
+    #1 0x7f12e4d371c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 274eec488d230825a136fa9c4d85370fed7a0a5e)
+    #2 0x7f12e4d3728a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 274eec488d230825a136fa9c4d85370fed7a0a5e)
+    #3 0x55ff50f8a1e4 in _start (/home/user/blood-lab/out/hazards/cases/r4_heap_use_after_free/c/san+0x11e4) (BuildId: 9f80cf0ae654b44ead63ea4333df6a03d7ea2f2a)
+
+0x503000000040 is located 0 bytes inside of 32-byte region [0x503000000040,0x503000000060)
+freed by thread T0 here:
+    #0 0x7f12e56314d8 in free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:52
+    #1 0x55ff50f8a34a in main /home/user/blood-lab/out/hazards/cases/r4_heap_use_after_free/c/main.c:8
+    #2 0x7f12e4d371c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 274eec488d230825a136fa9c4d85370fed7a0a5e)
+    #3 0x7f12e4d3728a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 274eec488d230825a136fa9c4d85370fed7a0a5e)
+    #4 0x55ff50f8a1e4 in _start (/home/user/blood-lab/out/hazards/cases/r4_heap_use_after_free/c/san+0x11e4) (BuildId: 9f80cf0ae654b44ead63ea4333df6a03d7ea2f2a)
+
+previously allocated by thread T0 here:
+    #0 0x7f12e56329c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x55ff50f8a319 in main /home/user/blood-lab/out/hazards/cases/r4_heap_use_after_free/c/main.c:6
+    #2 0x7f12e4d371c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 274eec488d230825a136fa9c4d85370fed7a0a5e)
+    #3 0x7f12e4d3728a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 274eec488d230825a136fa9c4d85370fed7a0a5e)
+    #4 0x55ff50f8a1e4 in _start (/home/user/blood-lab/out/hazards/cases/r4_heap_use_after_free/c/san+0x11e4) (BuildId: 9f80cf0ae654b44ead63ea4333df6a03d7ea2f2a)
+
+SUMMARY: AddressSanitizer: heap-use-after-free /home/user/blood-lab/out/hazards/cases/r4_heap_use_after_free/c/main.c:9 in main
+Shadow bytes around the buggy address:
+  0x502ffffffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x502ffffffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x502ffffffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x502fffffff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x502fffffff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x503000000000: fa fa 00 00 00 fa fa fa[fd]fd fd fd fa fa fa fa
+  0x503000000080: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000000100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000000180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000000200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000000280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==27394==ABORTING

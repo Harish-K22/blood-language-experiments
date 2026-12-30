@@ -1,0 +1,9 @@
+error[E0425]: cannot find value `names` in this scope
+  --> catalog_lib.rs:18:5
+   |
+18 |     names[i] = "RESTOCKED".to_string();
+   |     ^^^^^ not found in this scope
+
+error: aborting due to previous error
+
+For more information about this error, try `rustc --explain E0425`.

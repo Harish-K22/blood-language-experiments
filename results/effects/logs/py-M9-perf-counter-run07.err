@@ -1,0 +1,13 @@
+.....F.
+======================================================================
+FAIL: test_two_failures_back_off_100_then_200_plus_jitter_on_the_fake_clock (test_relay.RelayTests.test_two_failures_back_off_100_then_200_plus_jitter_on_the_fake_clock)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/blood-lab/out/effects/python/test_relay.py", line 59, in test_two_failures_back_off_100_then_200_plus_jitter_on_the_fake_clock
+    self.assertEqual(w.t, ms(300 + 2 * j))
+AssertionError: 372000000 != 370000000
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.004s
+
+FAILED (failures=1)

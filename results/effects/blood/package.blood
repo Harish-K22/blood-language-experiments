@@ -1,0 +1,5 @@
+Package {
+    name: "outbox"
+    version: "0.1.0"
+    entry: "outbox.main"
+}

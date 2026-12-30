@@ -1,0 +1,15 @@
+error[E0505]: cannot move out of `old.a` because it is borrowed
+ --> main.rs:5:15
+  |
+3 |     let old = S { a: "a".to_string(), b: 1 };
+  |         --- binding `old` declared here
+4 |     let w = &old.a;
+  |             ------ borrow of `old.a` occurs here
+5 |     let new = S { b: 2, ..old };
+  |               ^^^^^^^^^^^^^^^^^ move out of `old.a` occurs here
+6 |     println!("{} {}", w, new.a);
+  |                       - borrow later used here
+
+error: aborting due to previous error
+
+For more information about this error, try `rustc --explain E0505`.

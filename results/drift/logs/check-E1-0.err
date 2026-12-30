@@ -1,0 +1,9 @@
+[access] rejected live_view: cannot mutate or move `c` while view `label` borrows it (borrowed at expr 9) — finish using `label` first or `.clone()` it (report_app:report_app.run) at report_app/main.blood:9:13 (expr 21)
+ --> report_app/main.blood:9:13
+  |
+9 |             c.restock(i, floor - c.stock[i])
+ at report_app/main.blood:7:21 (expr 9): `label` borrows `c` here
+ --> report_app/main.blood:7:21
+  |
+7 |         let label = c.names[i]
+error: 1 definition(s) refused

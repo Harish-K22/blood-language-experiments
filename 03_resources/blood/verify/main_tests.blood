@@ -1,0 +1,35 @@
+namespace verify
+
+test "crc32 of the check string is the published value" {
+    let t = make_table()
+    let crc = crc32_update(t, 0xFFFFFFFF, b"123456789") ^ 0xFFFFFFFF
+    assert crc == 0xCBF43926
+}
+
+test "a file in memory verifies, and a changed byte fails" {
+    provide { std.sys.MemFs } {
+        let t = make_table()
+        std.sys.Fs.write("/a.bin", b"123456789")?
+        assert verify_file(t, "/a.bin", 0xCBF43926) == Verdict.Ok
+        assert verify_file(t, "/a.bin", 0xCBF43927) == Verdict.Fail
+    }
+}
+
+test "a missing file is MISSING and a directory is an ERROR, not a crash" {
+    provide { std.sys.MemFs } {
+        let t = make_table()
+        std.sys.Fs.make_dir_all("/d")?
+        assert verify_file(t, "/nope", 0) == Verdict.Missing
+        assert verify_file(t, "/d", 0) is .Error { .. }
+    }
+}
+
+test "a file larger than one chunk streams correctly" {
+    provide { std.sys.MemFs } {
+        let t = make_table()
+        let data: Vec<u8> = Vec.filled(200000, 7)
+        std.sys.Fs.write("/big", data)?
+        let want = crc32_update(t, 0xFFFFFFFF, data) ^ 0xFFFFFFFF
+        assert verify_file(t, "/big", want) == Verdict.Ok
+    }
+}

@@ -1,0 +1,1 @@
+refused sched.the faster primary responds first: the test runs VM fibers (Tasks.Deterministic or SimClock); a native run executes fiber_spawn inline and fiber_sleep as a no-op, so it tests no interleaving: use --engine vm

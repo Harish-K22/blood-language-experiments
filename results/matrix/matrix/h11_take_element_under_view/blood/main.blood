@@ -1,0 +1,12 @@
+namespace h11
+
+pub fn run() -> u64 {
+    let v: Vec<str> = ["a-long-string-that-lives-on-the-heap-xx", "b"]
+    let w = v[0]
+    let t = Vec.take(mut v, 0) ?? "gone"
+    w.len() + t.len()
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${run()}\n")?
+}

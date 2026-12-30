@@ -1,0 +1,101 @@
+namespace outbox
+
+/// The remote end rejected the job (for example HTTP 503).
+@derive(Copy, Show)
+pub struct Refused { code: u64 }
+
+/// The remote end did not answer in time.
+@derive(Copy, Show)
+pub struct TimedOut {}
+
+/// The audit trail could not be written.
+@derive(Copy, Show)
+pub struct AuditFailed {}
+
+pub struct Job { id: u64, body: str }
+
+@derive(Copy)
+pub struct Policy { max_attempts: u64, base_ms: u64, cap_ms: u64 }
+
+@derive(Copy, Eq, Show)
+pub enum Outcome {
+    Delivered { receipt: u64, attempts: u64 }
+    GaveUp { attempts: u64 }
+}
+
+// snippet:service
+/// The remote end. Production wires a real layer; tests wire a scripted one.
+pub service Transport default Transport.Local {
+    fn send(job: Job, attempt: u64) -> u64 fails { Refused, TimedOut };
+}
+
+/// A stand-in for a real network client: job `n` needs `n % 3 + 1` attempts.
+pub layer Transport.Local: Transport {
+    fn send(job: Job, attempt: u64) -> u64 fails { Refused, TimedOut } {
+        if attempt <= job.id % 3 {
+            if attempt % 2 == 0 { fail Refused { code: 503 } } else { fail TimedOut {} }
+        } else {
+            job.id * 100 + attempt
+        }
+    }
+}
+// end-snippet
+
+/// Delay before attempt `attempt + 1`: `base * 2^(attempt-1)`, never above `cap`. Pure.
+pub fn backoff_ms(p: Policy, attempt: u64) -> u64 {
+    let shift = std.num.min(attempt - 1, 20)
+    std.num.min(p.base_ms << shift, p.cap_ms)
+}
+
+priv fn audit(path: str, line: str) needs { std.sys.Fs } fails { AuditFailed } {
+    let fd = try { std.sys.Fs.open(path, std.sys.OpenHow.Append)? } catch {
+        std.sys.IoError { .. } => fail AuditFailed {}
+    }
+    defer std.sys.Fs.close_quiet(move fd)
+    try { std.sys.Fs.write_all(fd, line)? } catch {
+        std.sys.IoError { .. } => fail AuditFailed {}
+    }
+}
+
+// snippet:relay
+/// Sends `job`, retrying with exponential backoff plus jitter, and appends one audit line per
+/// attempt. Every outside dependency is named in `needs`; nothing else can be reached.
+pub fn relay(job: Job, p: Policy, audit_path: str) -> Outcome
+    needs { Transport, std.sys.Clock, std.sys.Random, std.sys.Fs }
+    fails { AuditFailed, std.os.Errno }
+{
+    loop (attempt: u64 = 1) {
+        let at = std.sys.Clock.now()
+        let receipt: Option<u64> = try { .Some(Transport.send(job, attempt)?) } catch {
+            Refused { .. } => .None
+            TimedOut { .. } => .None
+        }
+        if receipt is .Some(id) {
+            audit(audit_path, "$at attempt=$attempt ok receipt=$id\n")?
+            break Outcome.Delivered { receipt: id, attempts: attempt }
+        }
+        audit(audit_path, "$at attempt=$attempt failed\n")?
+        if attempt >= p.max_attempts { break Outcome.GaveUp { attempts: attempt } }
+        let base = p.base_ms
+        let jitter = if std.rand.Bound.check(base) is .Some(b) { std.rand.below(b)? } else { 0 }
+        let wait = backoff_ms(p, attempt) + jitter
+        std.sys.Clock.sleep(std.time.millis(wait.to_i64()))
+        continue(attempt + 1)
+    }
+}
+// end-snippet
+
+pub fn main() -> u8 needs { Transport, std.sys.Clock, std.sys.Random, std.sys.Fs, std.sys.Stdio } {
+    try {
+        let p = Policy { max_attempts: 4, base_ms: 5, cap_ms: 40 }
+        for id in 0..4u64 {
+            let out = relay(Job { id, body: "payload" }, p, "outbox-audit.log")?
+            std.sys.Stdio.write_out("job $id: ${std.text.show(out)}\n")?
+        }
+        0
+    } catch {
+        AuditFailed { .. } => { std.sys.Stdio.eprintln("audit failed"); 2 }
+        std.os.Errno { .. } => { std.sys.Stdio.eprintln("random source failed"); 3 }
+        std.sys.IoError { .. } => { std.sys.Stdio.eprintln("io error"); 4 }
+    }
+}

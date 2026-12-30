@@ -1,0 +1,15 @@
+namespace h03
+
+pub struct Hold { t: view str }
+
+pub fn run() -> u64 {
+    let s: str = "a-long-string-that-lives-on-the-heap-xx"
+    let hs: Vec<Hold> = []
+    hs.push(Hold { t: s })
+    s.push("more")
+    hs[0].t.len()
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${run()}\n")?
+}

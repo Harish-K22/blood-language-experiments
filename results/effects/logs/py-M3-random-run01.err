@@ -1,0 +1,52 @@
+.F.FFF.
+======================================================================
+FAIL: test_gives_up_after_max_attempts_and_sleeps_between_attempts_only (test_relay.RelayTests.test_gives_up_after_max_attempts_and_sleeps_between_attempts_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/blood-lab/out/effects/python/test_relay.py", line 68, in test_gives_up_after_max_attempts_and_sleeps_between_attempts_only
+    self.assertEqual(w.t, ms(100 + 200 + 400 + 3 * j))
+AssertionError: 807000000 != 805000000
+
+======================================================================
+FAIL: test_property_over_200_seeds (test_relay.RelayTests.test_property_over_200_seeds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/blood-lab/out/effects/python/test_relay.py", line 103, in test_property_over_200_seeds
+    self.assertEqual(w.t, ms(want), seed)
+AssertionError: 31000000 != 32000000 : 4
+
+======================================================================
+FAIL: test_same_inputs_same_transcript (test_relay.RelayTests.test_same_inputs_same_transcript)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/blood-lab/out/effects/python/test_relay.py", line 86, in test_same_inputs_same_transcript
+    self.assertEqual(transcript(), transcript())
+AssertionError: '0 at[41 chars]d\n371000000 attempt=3 failed\n806000000 attem[30 chars]0000' != '0 at[41 chars]d\n370000000 attempt=3 failed\n805000000 attem[30 chars]0000'
+  0 attempt=1 failed
+  135000000 attempt=2 failed
+- 371000000 attempt=3 failed
+?   -
++ 370000000 attempt=3 failed
+?         +
+- 806000000 attempt=4 ok receipt=304
+?   ^
++ 805000000 attempt=4 ok receipt=304
+?   ^
+- end=806000000
+?       ^
++ end=805000000
+?       ^
+
+
+======================================================================
+FAIL: test_two_failures_back_off_100_then_200_plus_jitter_on_the_fake_clock (test_relay.RelayTests.test_two_failures_back_off_100_then_200_plus_jitter_on_the_fake_clock)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/blood-lab/out/effects/python/test_relay.py", line 59, in test_two_failures_back_off_100_then_200_plus_jitter_on_the_fake_clock
+    self.assertEqual(w.t, ms(300 + 2 * j))
+AssertionError: 371000000 != 370000000
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+FAILED (failures=4)

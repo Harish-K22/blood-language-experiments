@@ -1,0 +1,5 @@
+Package {
+    name: "c07c"
+    version: "0.1.0"
+    entry: "c07c.main"
+}

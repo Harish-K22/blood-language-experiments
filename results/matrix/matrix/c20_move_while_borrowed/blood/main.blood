@@ -1,0 +1,16 @@
+namespace c20
+
+pub struct P { name: str }
+
+pub fn consume(move p: P) -> u64 { p.name.len() }
+
+pub fn run() -> u64 {
+    let p = P { name: "a-long-name-that-lives-on-the-heap-xxxxx" }
+    let r = p.name
+    let n = consume(move p)
+    n + r.len()
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${run()}\n")?
+}

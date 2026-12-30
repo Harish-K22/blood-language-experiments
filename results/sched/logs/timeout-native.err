@@ -1,0 +1,4 @@
+query-v2 test scope=workspace
+sched.a slow call is cut off by the timeout (depth 0, Direct) unprepared
+refused sched.a slow call is cut off by the timeout: the test runs VM fibers (Tasks.Deterministic or SimClock); a native run executes fiber_spawn inline and fiber_sleep as a no-op, so it tests no interleaving: use --engine vm
+listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1

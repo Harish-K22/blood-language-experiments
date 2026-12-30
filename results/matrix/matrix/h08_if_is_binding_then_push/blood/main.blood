@@ -1,0 +1,13 @@
+namespace h08
+
+pub fn run() -> u64 {
+    let v: Vec<str> = ["a-long-string-that-lives-on-the-heap-xx"]
+    if v.get_view(0) is .Some(x) {
+        v.push("b")
+        x.len()
+    } else { 0 }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${run()}\n")?
+}

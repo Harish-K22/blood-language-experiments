@@ -1,0 +1,14 @@
+namespace h19
+
+pub fn leak() -> [u64] {
+    provide { std.mem.Arena } {
+        let xs: [u64] = std.slice.new(4, 7)
+        xs
+    }
+}
+
+pub fn run() -> u64 { leak().len() }
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${run()}\n")?
+}

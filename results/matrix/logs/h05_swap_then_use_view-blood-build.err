@@ -1,0 +1,9 @@
+[access] rejected live_view: cannot mutate or move `a` while view `w` borrows it (borrowed at expr 6) — finish using `w` first or `.clone()` it (h05:h05.run) at main.blood:7:5 (expr 10)
+ --> main.blood:7:5
+  |
+7 |     std.mem.swap(mut a, mut b)
+ at main.blood:6:13 (expr 6): `w` borrows `a` here
+ --> main.blood:6:13
+  |
+6 |     let w = a[0]
+error: 1 definition(s) refused

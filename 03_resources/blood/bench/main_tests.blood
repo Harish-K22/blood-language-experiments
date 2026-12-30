@@ -1,0 +1,8 @@
+namespace bench
+
+test "kernels agree with known values on a tiny input" {
+    let t = make_table()
+    assert k_crc32(t, b"123456789") == 0xCBF43926
+    assert k_fnv(b"") == 0xcbf29ce484222325
+    assert k_hist(b"\x00\x00\x01") == 2 * 1 + 1 * 2
+}

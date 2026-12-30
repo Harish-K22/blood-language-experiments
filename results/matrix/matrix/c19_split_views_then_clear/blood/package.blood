@@ -1,0 +1,5 @@
+Package {
+    name: "c19"
+    version: "0.1.0"
+    entry: "c19.main"
+}

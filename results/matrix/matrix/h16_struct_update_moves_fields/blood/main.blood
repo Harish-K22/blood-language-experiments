@@ -1,0 +1,14 @@
+namespace h16
+
+pub struct S { a: str, b: u64 }
+
+pub fn run() -> u64 {
+    let old = S { a: "a-long-string-that-lives-on-the-heap-xx", b: 1 }
+    let w = old.a
+    let n = S { b: 2, ..old }
+    w.len() + n.a.len()
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${run()}\n")?
+}

@@ -1,0 +1,5 @@
+Package {
+    name: "sched"
+    version: "0.1.0"
+    entry: "sched.main"
+}

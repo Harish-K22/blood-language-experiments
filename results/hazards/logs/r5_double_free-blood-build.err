@@ -1,0 +1,9 @@
+[access] rejected use_after_move: use of moved value `v` (moved at expr 7) — `.clone()` `v` before moving it (r5:r5.run) at main.blood:7:36 (expr 9)
+ --> main.blood:7:36
+  |
+7 |     consume(move v) + consume(move v)
+ at main.blood:7:18 (expr 7): `v` moved here
+ --> main.blood:7:18
+  |
+7 |     consume(move v) + consume(move v)
+error: 1 definition(s) refused

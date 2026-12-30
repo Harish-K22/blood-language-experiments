@@ -1,0 +1,12 @@
+namespace h02
+
+pub fn run() -> u64 {
+    let v: Vec<Vec<str>> = [["a-long-string-that-lives-on-the-heap-xx"]]
+    let w = v[0][0]
+    v[0].clear()
+    w.len()
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${run()}\n")?
+}

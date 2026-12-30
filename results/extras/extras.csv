@@ -1,0 +1,15 @@
+case,accepted,guard
+j1_ge1_on_param,True,if base >= 1 { std.rand.below(base)? } else { 0
+j2_gt0_on_param,True,if base > 0 { std.rand.below(base)? } else { 0
+j3_early_return,True,if base == 0 { return 0 } std.rand.below(base)?
+j4_on_field,False,if p.base_ms >= 1 { std.rand.below(p.base_ms)? } else { 0
+j5_let_binding,True,let base = p.base_ms if base >= 1 { std.rand.below(base)? } else { 0
+j6_check,True,if std.rand.Bound.check(p.base_ms) is .Some(b) { std.rand.below(b)? } else { 0
+j7_literal,True,std.rand.below(10)?
+j8_let_if_assign,True,let base = p.base_ms let jitter = if base >= 1 { std.rand.below(base)? } else { 0 } jitter
+j9_inside_stateful_loop,True,loop (i: u64 = 0) { let base = p.base_ms if i >= 2 { break i } let jitter = if base >= 1 { std.rand.below(base
+j10_inside_loop_direct,True,loop (i: u64 = 0) { let base = p.base_ms if i >= 2 { break i } if base >= 1 { let _ = std.rand.below(base)? } 
+j11_param_in_loop,True,loop (i: u64 = 0) { if i >= 2 { break i } let jitter = if base >= 1 { std.rand.below(base)? } else { 0 } conti
+j12_after_question_mark,True,let _ = may_fail(1)? let base = p.base_ms if base >= 1 { std.rand.below(base)? } else { 0
+j13_after_default,True,let _ = may_fail(1) ?? 0 let base = p.base_ms if base >= 1 { std.rand.below(base)? } else { 0
+j14_question_mark_after,True,let base = p.base_ms let j = if base >= 1 { std.rand.below(base)? } else { 0 } let _ = may_fail(1)? j

@@ -1,0 +1,19 @@
+namespace warehouse.counted
+
+/// Same pipeline as `warehouse.main`, but reports how many heap allocations `report` made.
+/// Run with: blood build warehouse.counted.main -o counted
+pub fn main() -> u8 needs { std.sys.Stdio } {
+    try {
+        let text = std.sys.Stdio.read_all_bytes(std.u64.MAX)?.to_str()?
+        let c = warehouse.parse(text)?
+        let before = std.perf.heap_allocs()
+        let lines = warehouse.report(mut c, 10)
+        let after = std.perf.heap_allocs()
+        std.sys.Stdio.eprintln("allocs=${after - before} lines=${lines.len()}")
+        0
+    } catch {
+        warehouse.BadRow { row } => { std.sys.Stdio.eprintln("bad row $row"); 2 }
+        std.Malformed { .. } => { std.sys.Stdio.eprintln("malformed input"); 3 }
+        std.sys.IoError { .. } => { std.sys.Stdio.eprintln("io error"); 4 }
+    }
+}

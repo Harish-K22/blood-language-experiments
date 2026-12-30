@@ -1,0 +1,5 @@
+Package {
+    name: "c20"
+    version: "0.1.0"
+    entry: "c20.main"
+}

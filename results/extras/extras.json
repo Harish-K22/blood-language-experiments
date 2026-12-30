@@ -1,0 +1,86 @@
+{
+ "facts": {
+  "blood": "blood 0.0.28 (#de7e0ab5, store vintage #b6a0044a)",
+  "rustc": "rustc 1.75.0 (82e1608df 2023-12-21) (built from a source tarball)",
+  "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0",
+  "clang": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+  "python": "Python 3.12.3",
+  "loadavg_start": 0.421875,
+  "cpus": 16,
+  "cpu": "AMD Ryzen 7 5800H with Radeon Graphics",
+  "kernel": "5.15.167.4-microsoft-standard-WSL2",
+  "loadavg_end": 0.421875
+ },
+ "rows": [
+  {
+   "case": "j1_ge1_on_param",
+   "accepted": true,
+   "guard": "if base >= 1 { std.rand.below(base)? } else { 0"
+  },
+  {
+   "case": "j2_gt0_on_param",
+   "accepted": true,
+   "guard": "if base > 0 { std.rand.below(base)? } else { 0"
+  },
+  {
+   "case": "j3_early_return",
+   "accepted": true,
+   "guard": "if base == 0 { return 0 } std.rand.below(base)?"
+  },
+  {
+   "case": "j4_on_field",
+   "accepted": false,
+   "guard": "if p.base_ms >= 1 { std.rand.below(p.base_ms)? } else { 0"
+  },
+  {
+   "case": "j5_let_binding",
+   "accepted": true,
+   "guard": "let base = p.base_ms if base >= 1 { std.rand.below(base)? } else { 0"
+  },
+  {
+   "case": "j6_check",
+   "accepted": true,
+   "guard": "if std.rand.Bound.check(p.base_ms) is .Some(b) { std.rand.below(b)? } else { 0"
+  },
+  {
+   "case": "j7_literal",
+   "accepted": true,
+   "guard": "std.rand.below(10)?"
+  },
+  {
+   "case": "j8_let_if_assign",
+   "accepted": true,
+   "guard": "let base = p.base_ms let jitter = if base >= 1 { std.rand.below(base)? } else { 0 } jitter"
+  },
+  {
+   "case": "j9_inside_stateful_loop",
+   "accepted": true,
+   "guard": "loop (i: u64 = 0) { let base = p.base_ms if i >= 2 { break i } let jitter = if base >= 1 { std.rand.below(base"
+  },
+  {
+   "case": "j10_inside_loop_direct",
+   "accepted": true,
+   "guard": "loop (i: u64 = 0) { let base = p.base_ms if i >= 2 { break i } if base >= 1 { let _ = std.rand.below(base)? } "
+  },
+  {
+   "case": "j11_param_in_loop",
+   "accepted": true,
+   "guard": "loop (i: u64 = 0) { if i >= 2 { break i } let jitter = if base >= 1 { std.rand.below(base)? } else { 0 } conti"
+  },
+  {
+   "case": "j12_after_question_mark",
+   "accepted": true,
+   "guard": "let _ = may_fail(1)? let base = p.base_ms if base >= 1 { std.rand.below(base)? } else { 0"
+  },
+  {
+   "case": "j13_after_default",
+   "accepted": true,
+   "guard": "let _ = may_fail(1) ?? 0 let base = p.base_ms if base >= 1 { std.rand.below(base)? } else { 0"
+  },
+  {
+   "case": "j14_question_mark_after",
+   "accepted": true,
+   "guard": "let base = p.base_ms let j = if base >= 1 { std.rand.below(base)? } else { 0 } let _ = may_fail(1)? j"
+  }
+ ]
+}

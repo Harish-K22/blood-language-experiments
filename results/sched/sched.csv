@@ -1,0 +1,7 @@
+step,test,engine,ok,summary,refusal,wall_ms,found,seed,assertion,shrink,original_token_suffix,reduced_token_suffix,reproduced
+scheduler,responds,vm,True,ok listed=0 picked=2 executed=2 passed=2 failed=0 skipped=0 refused=0,,963,,,,,,,
+scheduler,timeout,vm,True,ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0,,426,,,,,,,
+scheduler,responds,native,False,listed=0 picked=2 executed=0 passed=0 failed=0 skipped=0 refused=2,"the test runs VM fibers (Tasks.Deterministic or SimClock); a native run executes fiber_spawn inline and fiber_sleep as a no-op, so it tests no interleaving: use --engine vm",119,,,,,,,
+scheduler,timeout,native,False,listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1,"the test runs VM fibers (Tasks.Deterministic or SimClock); a native run executes fiber_spawn inline and fiber_sleep as a no-op, so it tests no interleaving: use --engine vm",125,,,,,,,
+property,,,False,,,379,True,7,assertion_failed: 0 < 2147483648,192/192 probes,7_487_24,_7_63_24,
+replay,,,False,,,158,,,0 < 2147483648,,,,True

@@ -1,0 +1,14 @@
+namespace c15a
+
+pub struct Row { n: u64, name: str }
+
+pub fn run() -> str {
+    let v: Vec<Row> = [Row { n: 1, name: "a" }, Row { n: 2, name: "b" }]
+    let a = v[0]
+    v[1].n = 9
+    "${a.name} ${v[1].n}"
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${run()}\n")?
+}

@@ -1,0 +1,9 @@
+namespace c09
+
+pub fn pick(a: str, b: str) -> view str from { a } { b }
+
+pub fn run() -> u64 { pick("a", "b").len() }
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${run()}\n")?
+}

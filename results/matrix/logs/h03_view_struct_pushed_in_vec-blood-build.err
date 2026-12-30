@@ -1,0 +1,9 @@
+[access] rejected live_view: cannot mutate or move `s` while view `hs` borrows it (borrowed at expr 8) — finish using `hs` first or `.clone()` it (h03:h03.run) at main.blood:9:5 (expr 9)
+ --> main.blood:9:5
+  |
+9 |     s.push("more")
+ at main.blood:8:23 (expr 8): `hs` borrows `s` here
+ --> main.blood:8:23
+  |
+8 |     hs.push(Hold { t: s })
+error: 1 definition(s) refused

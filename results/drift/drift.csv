@@ -1,0 +1,10 @@
+step,edit,ok,diag,where,sig_digest,first_check_ms,repeat_check_ms,msg,signature,stage
+blood,E0-baseline,True,,,2a25bc40bff1,38,4,,,
+blood,E1-body-writes-names (same field the app views),False,live_view,report_app/main.blood:9:13 (expr 21),2a25bc40bff1,21,21,cannot mutate or move `c` while view `label` borrows it (borrowed at expr 9) — finish using `label` first or `.clone()` it (report_app:report_app.run) at report,,
+blood,E2-body-refactor (same footprint),True,,,2a25bc40bff1,18,4,,,
+blood,E3-body-also-writes-audit (a third field),True,,,2a25bc40bff1,39,5,,,
+blood,E4-body-calls-helper-that-writes-names,False,live_view,report_app/main.blood:9:13 (expr 21),e1462b92ea84,56,57,cannot mutate or move `c` while view `label` borrows it (borrowed at expr 9) — finish using `label` first or `.clone()` it (report_app:report_app.run) at report,,
+rust,R0-baseline,True,,,,,,,"pub fn restock(stock: &mut [u64], i: usize, n: u64) {",app
+rust,R1-body-refactor (same signature),True,,,,,,,"pub fn restock(stock: &mut [u64], i: usize, n: u64) {",app
+rust,R2-body-tries-to-write-names (no such access),False,E0425,,,,,cannot find value `names` in this scope,"pub fn restock(stock: &mut [u64], i: usize, n: u64) {",lib
+rust,R3-signature-grows-names (the honest way),False,E0061,,,,,this function takes 4 arguments but 3 arguments were supplied,"pub fn restock(stock: &mut [u64], names: &mut Vec<String>, i: usize, n: u64) {",app

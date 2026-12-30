@@ -1,0 +1,9 @@
+query-v2 test scope=workspace
+outbox.for any policy: attempts are bounded, one audit line per attempt, time is the sum of delays (depth 0, Direct) native
+  pass cases=8
+outbox.it gives up after max_attempts and sleeps between attempts only (depth 0, Direct) native
+  fail cases=1: blood failure: assert failed in outbox:outbox.it gives up after max_attempts and sleeps between attempts only (main_tests.blood:45)
+808000000 != 805000000
+
+  rerun: blood test 'outbox.it gives up after max_attempts and sleeps between attempts only' --engine native
+listed=0 picked=7 executed=7 passed=6 failed=1 skipped=0 refused=0

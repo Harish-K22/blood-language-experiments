@@ -1,0 +1,16 @@
+namespace c04
+
+pub struct Catalog { names: Vec<str>, stock: Vec<u64> }
+
+pub fn Catalog.label(c: Catalog, i: u64) -> view str { c.names[i] }
+
+pub fn run() -> str {
+    let c = Catalog { names: ["bolt"], stock: [1] }
+    let l = c.label(0)
+    c.stock[0] += 10
+    "$l ${c.stock[0]}"
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${run()}\n")?
+}

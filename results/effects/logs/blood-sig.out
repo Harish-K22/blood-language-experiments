@@ -1,0 +1,2 @@
+pub fn outbox.relay(job: Job, p: Policy, audit_path: str) -> Outcome needs { Transport, std.sys.Clock, std.sys.Random, std.sys.Fs } fails { AuditFailed, std.os.Errno }
+pub fn outbox.backoff_ms(p: Policy, attempt: u64) -> u64

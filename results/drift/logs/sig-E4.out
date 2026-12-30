@@ -1,0 +1,6 @@
+catalog_lib/catalog.blood:
+  pub struct catalog.Catalog
+  pub fn catalog.Catalog.add(mut c: Catalog, move name: str, qty: u64)
+  pub fn catalog.Catalog.empty() -> Catalog
+  pub fn catalog.Catalog.restock(mut c: Catalog, i: u64, n: u64)
+  pub fn catalog.Catalog.tidy(mut c: Catalog, i: u64)

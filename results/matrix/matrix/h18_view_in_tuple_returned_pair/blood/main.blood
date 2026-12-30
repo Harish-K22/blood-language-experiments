@@ -1,0 +1,14 @@
+namespace h18
+
+pub fn pair(v: Vec<str>) -> (view str, u64) { (v[0], v.len()) }
+
+pub fn run() -> u64 {
+    let v: Vec<str> = ["a-long-string-that-lives-on-the-heap-xx"]
+    let p = pair(v)
+    v.push("b")
+    p.0.len() + p.1
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${run()}\n")?
+}

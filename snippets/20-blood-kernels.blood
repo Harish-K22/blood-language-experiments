@@ -1,0 +1,27 @@
+pub fn k_crc32(table: [u32], d: [u8]) -> u64 {
+    let c: u32 = 0xFFFFFFFF
+    for b in d {
+        c = table[((c ^ b.to_u32()) & 0xFF).to_u64()] ^ (c >> 8)
+    }
+    (c ^ 0xFFFFFFFF).to_u64()
+}
+
+pub fn k_fnv(d: [u8]) -> u64 {
+    let h: u64 = 0xcbf29ce484222325
+    for b in d {
+        h = std.u64.wrapping_mul(h ^ b.to_u64(), 0x100000001b3)
+    }
+    h
+}
+
+pub fn k_hist(d: [u8]) -> u64 {
+    let hist: Vec<u64> = Vec.filled(256, 0)
+    for b in d {
+        hist[b.to_u64()] += 1
+    }
+    let s: u64 = 0
+    for i in 0..256u64 {
+        s += hist[i] * (i + 1)
+    }
+    s
+}

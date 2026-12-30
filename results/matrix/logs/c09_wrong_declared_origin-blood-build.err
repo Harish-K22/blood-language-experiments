@@ -1,0 +1,6 @@
+[access] rejected view_escapes: the result borrows param 1, which its `from` does not name (c09:c09.pick) at main.blood:3:54 (expr 0)
+ --> main.blood:3:54
+  |
+3 | pub fn pick(a: str, b: str) -> view str from { a } { b }
+  hint: the result borrows a parameter that the signature's `from` rows leave out: name it (`-> view T from { b }`), or return an owned copy (`.to_owned()` on a `view`, `.to_vec()` on a `[T]` slice, or `.clone()` on a `str` slice or borrowed value)
+error: 1 definition(s) refused

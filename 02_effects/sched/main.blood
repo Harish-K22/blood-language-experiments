@@ -1,0 +1,16 @@
+namespace sched
+
+/// Asks two replicas and returns whichever answers first (the loser is cancelled and joined).
+pub fn hedged(primary_ms: i64, replica_ms: i64) -> str needs { std.tasks.Tasks } fails { std.tasks.Cancelled } {
+    race {
+        { std.tasks.sleep(std.time.millis(primary_ms))?; "primary" },
+        { std.tasks.sleep(std.time.millis(replica_ms))?; "replica" },
+    }
+}
+
+/// Doubling delay in u32 milliseconds. BUG: the shift is not clamped, so the high bits fall off.
+pub fn delay_buggy(base: u32, attempt: u32) -> u32 { base << attempt }
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("sched\n")?
+}

@@ -1,0 +1,4 @@
+=================================================================
+==27394==ERROR: AddressSanitizer: heap-use-after-free on address 0x503000000040 at pc 0x55ff50f8a3f9 bp 0x7ffe97cb0f80 sp 0x7ffe97cb0f70
+READ of size 1 at 0x503000000040 thread T0
+    #0 0x55ff50f8a3f8 in main cases/r4_heap_use_after_free/c/main.c:9

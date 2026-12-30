@@ -1,0 +1,13 @@
+error[E0502]: cannot borrow `m` as mutable because it is also borrowed as immutable
+ --> main.rs:6:5
+  |
+5 |     let r = m.get("k");
+  |             - immutable borrow occurs here
+6 |     m.insert("z".into(), "q".into());
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here
+7 |     println!("{:?}", r);
+  |                      - immutable borrow later used here
+
+error: aborting due to previous error
+
+For more information about this error, try `rustc --explain E0502`.

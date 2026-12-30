@@ -1,0 +1,13 @@
+namespace h05
+
+pub fn run() -> u64 {
+    let a: Vec<str> = ["a-long-string-that-lives-on-the-heap-xx"]
+    let b: Vec<str> = []
+    let w = a[0]
+    std.mem.swap(mut a, mut b)
+    w.len()
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${run()}\n")?
+}

@@ -1,0 +1,9 @@
+[access] rejected use_after_move: use of moved value `a` (moved at expr 8) — `.clone()` `a` before moving it (r3:r3.run) at main.blood:7:26 (expr 15)
+ --> main.blood:7:26
+  |
+7 |     std.sys.Fs.read_some(a, mut chunk)?
+ at main.blood:5:33 (expr 8): `a` moved here
+ --> main.blood:5:33
+  |
+5 |     std.sys.Fs.close_quiet(move a)
+error: 1 definition(s) refused

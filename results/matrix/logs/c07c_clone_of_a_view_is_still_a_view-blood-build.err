@@ -1,0 +1,14 @@
+[access] rejected view_escapes: borrowed view (borrowed at expr 5) (c07c:c07c.run) at main.blood:9:5 (expr 10)
+ --> main.blood:9:5
+  |
+9 |     r.clone()
+ at main.blood:8:13 (expr 5): `r` borrows `b` here
+ --> main.blood:8:13
+  |
+8 |     let r = pick(a, b, false)
+ at main.blood:8:13 (expr 5): `r` borrows `a` here
+ --> main.blood:8:13
+  |
+8 |     let r = pick(a, b, false)
+  hint: `r` holds a view of local `b` past its scope: keep an owned copy (`.to_owned()` on a `view`, `.to_vec()` on a `[T]` slice, or `.clone()` on a `str` slice or borrowed value; a local cannot escape via `from`), or `move` `b` if it is owned
+error: 1 definition(s) refused

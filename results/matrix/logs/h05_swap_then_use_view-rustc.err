@@ -1,0 +1,13 @@
+error[E0502]: cannot borrow `a` as mutable because it is also borrowed as immutable
+ --> main.rs:5:20
+  |
+4 |     let w = &a[0];
+  |              - immutable borrow occurs here
+5 |     std::mem::swap(&mut a, &mut b);
+  |                    ^^^^^^ mutable borrow occurs here
+6 |     println!("{}", w);
+  |                    - immutable borrow later used here
+
+error: aborting due to previous error
+
+For more information about this error, try `rustc --explain E0502`.

@@ -1,0 +1,33 @@
+warning: value assigned to `v` is never read
+ --> main.rs:4:9
+  |
+4 |         v = Vec::new();
+  |         ^
+  |
+  = help: maybe it is overwritten before being read?
+  = note: `#[warn(unused_assignments)]` on by default
+
+warning: variable does not need to be mutable
+ --> main.rs:2:9
+  |
+2 |     let mut v: Vec<String> = vec!["a".to_string()];
+  |         ----^
+  |         |
+  |         help: remove this `mut`
+  |
+  = note: `#[warn(unused_mut)]` on by default
+
+error[E0506]: cannot assign to `v` because it is borrowed
+ --> main.rs:4:9
+  |
+3 |     for x in &v {
+  |              --
+  |              |
+  |              `v` is borrowed here
+  |              borrow later used here
+4 |         v = Vec::new();
+  |         ^ `v` is assigned to here but it was already borrowed
+
+error: aborting due to previous error; 2 warnings emitted
+
+For more information about this error, try `rustc --explain E0506`.

@@ -1,0 +1,11 @@
+warning: value assigned to `e` is never read
+ --> main.rs:4:39
+  |
+4 |     let n = match e { E::Some(x) => { e = E::None; x.len() } E::None => 0 };
+  |                                       ^
+  |
+  = help: maybe it is overwritten before being read?
+  = note: `#[warn(unused_assignments)]` on by default
+
+warning: 1 warning emitted
+

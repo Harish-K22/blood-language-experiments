@@ -1,0 +1,9 @@
+[access] rejected aliased_loop_source: cannot mutate `v` while iterating over it (borrowed at expr 7) — collect edits or iterate over a `.clone()` (h04:h04.run) at main.blood:7:9 (expr 9)
+ --> main.blood:7:9
+  |
+7 |         v = []
+ at main.blood:6:14 (expr 7): borrows `v` here
+ --> main.blood:6:14
+  |
+6 |     for x in v {
+error: 1 definition(s) refused

@@ -1,0 +1,5 @@
+[check] rejected type_mismatch: expected `std.rand.Bound`, found `u64`; the checker cannot prove this value is in 1..=18446744073709551615 on this path: guard it first (`if v >= 1 { .. }`, with `v` the value) or construct it with `std.rand.Bound(x)`, which checks the rule and traps, or `std.rand.Bound.check(x)`, which answers an `Option` (refine.j4_on_field) at main.blood:22:40 (expr 7)
+  --> main.blood:22:40
+   |
+22 |     if p.base_ms >= 1 { std.rand.below(p.base_ms)? } else { 0 }
+error: 1 definition(s) refused

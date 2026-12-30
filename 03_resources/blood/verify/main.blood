@@ -1,0 +1,109 @@
+namespace verify
+
+pub fn make_table() -> Vec<u32> {
+    let t: Vec<u32> = Vec.with_capacity(256)
+    for i in 0..256u32 {
+        let c: u32 = i
+        for _k in 0..8 {
+            c = if c & 1 == 1 { 0xEDB88320 ^ (c >> 1) } else { c >> 1 }
+        }
+        t.push(c)
+    }
+    t
+}
+
+pub fn crc32_update(table: [u32], crc: u32, data: [u8]) -> u32 {
+    let c = crc
+    for b in data {
+        c = table[((c ^ b.to_u32()) & 0xFF).to_u64()] ^ (c >> 8)
+    }
+    c
+}
+
+@derive(Copy, Eq, Show)
+pub enum Verdict {
+    Ok
+    Fail
+    Missing
+    Error { why: u8 }
+}
+
+priv fn why_of(kind: std.sys.IoKind) -> u8 {
+    match kind {
+        .IsDir => 1
+        .Denied => 2
+        _ => 0
+    }
+}
+
+// snippet:verify_file
+/// Streams `path` through CRC-32 in 64 KiB chunks. The descriptor is closed on every exit
+/// path - success, read error, early return - because `defer` runs on all of them and `Fd`
+/// is a linear type: a path that forgets to release it does not compile.
+pub fn verify_file(table: [u32], path: str, want: u32) -> Verdict needs { std.sys.Fs } {
+    let fd = try { std.sys.Fs.open(path, std.sys.OpenHow.Read)? } catch {
+        std.sys.IoError { kind, .. } => return if kind is .NotFound { Verdict.Missing } else { Verdict.Error { why: why_of(kind) } }
+    }
+    defer std.sys.Fs.close_quiet(move fd)
+    let chunk = std.bytes.Bytes.with_capacity(65536)
+    let crc: u32 = 0xFFFFFFFF
+    while true {
+        chunk.clear()
+        let n = try { std.sys.Fs.read_some(fd, mut chunk)? } catch {
+            std.sys.IoError { kind, .. } => return Verdict.Error { why: why_of(kind) }
+        }
+        if n == 0 { break }
+        crc = crc32_update(table, crc, chunk.view_of())
+    }
+    if (crc ^ 0xFFFFFFFF) == want { Verdict.Ok } else { Verdict.Fail }
+}
+// end-snippet
+
+pub fn render(v: Verdict, path: str) -> str {
+    match v {
+        .Ok => "OK $path"
+        .Fail => "FAIL $path"
+        .Missing => "MISSING $path"
+        .Error { why } => if why == 1 { "ERROR $path: Is a directory" } else if why == 2 { "ERROR $path: Permission denied" } else { "ERROR $path: I/O error" }
+    }
+}
+
+pub fn main() -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.Env } {
+    try {
+        let args = std.os.args()
+        if args.len() < 1 {
+            std.sys.Stdio.eprintln("usage: verify MANIFEST")
+            return 64
+        }
+        let table = make_table()
+        let text = std.sys.Fs.read_text(args[0])?
+        let counts: Vec<u64> = [0, 0, 0, 0]
+        let out: str = ""
+        for line in text.lines() {
+            let l = line.trim()
+            if l.is_empty() { continue }
+            let sp = l.find(" ") ?? std.u64.MAX
+            if sp == std.u64.MAX {
+                out.push("BADLINE $l\n")
+                continue
+            }
+            let want = try { std.num.parse_i64_radix(l[0..sp], 16)? } catch { _ => -1 }
+            if want < 0 {
+                out.push("BADLINE ${l[0..sp]}\n")
+                continue
+            }
+            let path = l[sp + 1..]
+            let v = verify_file(table, path, want.to_u32())
+            let slot: u64 = match v { .Ok => 0, .Fail => 1, .Missing => 2, .Error { .. } => 3 }
+            counts[slot] += 1
+            out.push(render(v, path))
+            out.push("\n")
+        }
+        out.push("ok=${counts[0]} fail=${counts[1]} missing=${counts[2]} error=${counts[3]}\n")
+        std.sys.Stdio.write_out(out)?
+        if counts[1] + counts[2] + counts[3] > 0 { 1 } else { 0 }
+    } catch {
+        std.sys.IoError { .. } => { std.sys.Stdio.eprintln("manifest: io error"); 66 }
+        std.Malformed { .. } => { std.sys.Stdio.eprintln("manifest: not utf-8"); 65 }
+    }
+}

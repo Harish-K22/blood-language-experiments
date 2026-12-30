@@ -1,0 +1,5 @@
+Package {
+    name: "r3"
+    version: "0.1.0"
+    entry: "r3.main"
+}

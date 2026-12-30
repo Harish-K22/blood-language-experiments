@@ -1,0 +1,9 @@
+[access] rejected live_view: cannot mutate or move `p` while view `r` borrows it (borrowed at expr 4) — finish using `r` first or `.clone()` it (c20:c20.run) at main.blood:10:26 (expr 8)
+  --> main.blood:10:26
+   |
+10 |     let n = consume(move p)
+ at main.blood:9:13 (expr 4): `r` borrows `p` here
+ --> main.blood:9:13
+  |
+9 |     let r = p.name
+error: 1 definition(s) refused

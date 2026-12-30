@@ -1,0 +1,30 @@
+/// A CRC-32 library for C programs.
+namespace crc
+
+priv fn make_table() -> Vec<u32> {
+    let t: Vec<u32> = Vec.with_capacity(256)
+    for i in 0..256u32 {
+        let c: u32 = i
+        for _k in 0..8 {
+            c = if c & 1 == 1 { 0xEDB88320 ^ (c >> 1) } else { c >> 1 }
+        }
+        t.push(c)
+    }
+    t
+}
+
+// snippet:export
+@export("crc_crc32")
+pub fn crc32(data: [u8]) -> u32 {
+    let table = make_table()
+    let c: u32 = 0xFFFFFFFF
+    for b in data {
+        c = table[((c ^ b.to_u32()) & 0xFF).to_u64()] ^ (c >> 8)
+    }
+    c ^ 0xFFFFFFFF
+}
+
+/// Index into the caller's buffer. An index past the end traps; C sees a zero result and a trap code.
+@export("crc_nth")
+pub fn nth(data: [u8], i: u64) -> u8 { data[i] }
+// end-snippet

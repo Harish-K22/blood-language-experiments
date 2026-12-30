@@ -1,0 +1,146 @@
+{
+ "facts": {
+  "blood": "blood 0.0.28 (#de7e0ab5, store vintage #b6a0044a)",
+  "rustc": "rustc 1.75.0 (82e1608df 2023-12-21) (built from a source tarball)",
+  "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0",
+  "clang": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+  "python": "Python 3.12.3",
+  "loadavg_start": 0.47412109375,
+  "cpus": 16,
+  "cpu": "AMD Ryzen 7 5800H with Radeon Graphics",
+  "kernel": "5.15.167.4-microsoft-standard-WSL2",
+  "tree_bytes": 9822622,
+  "loadavg_end": 0.5966796875
+ },
+ "rows": [
+  {
+   "step": "build",
+   "impl": "c-goto",
+   "ok": true,
+   "wall_ms": 82,
+   "bytes": 16752,
+   "warnings": 0
+  },
+  {
+   "step": "build",
+   "impl": "c-leaky",
+   "ok": true,
+   "wall_ms": 63,
+   "bytes": 16752,
+   "warnings": 0
+  },
+  {
+   "step": "build",
+   "impl": "blood",
+   "ok": true,
+   "wall_ms": 739,
+   "bytes": 268704,
+   "warnings": 0
+  },
+  {
+   "step": "functional",
+   "impl": "c-goto",
+   "rc": 1,
+   "lines": 210,
+   "matches_oracle": true,
+   "first_diff": "",
+   "wall_ms": 20.5,
+   "maxrss_kib": 1752
+  },
+  {
+   "step": "functional",
+   "impl": "c-leaky",
+   "rc": 1,
+   "lines": 210,
+   "matches_oracle": true,
+   "first_diff": "",
+   "wall_ms": 20.3,
+   "maxrss_kib": 1856
+  },
+  {
+   "step": "functional",
+   "impl": "blood",
+   "rc": 1,
+   "lines": 210,
+   "matches_oracle": true,
+   "first_diff": "",
+   "wall_ms": 20.5,
+   "maxrss_kib": 1960
+  },
+  {
+   "step": "blood-tests",
+   "ok": true,
+   "summary": [
+    "ok listed=0 picked=4 executed=4 passed=4 failed=0 skipped=0 refused=0"
+   ]
+  },
+  {
+   "step": "fd-limit-64",
+   "impl": "c-goto",
+   "rc": 1,
+   "correct_errors": 300,
+   "wrong_errors_EMFILE": 0,
+   "other_errors": 0
+  },
+  {
+   "step": "fd-limit-64",
+   "impl": "c-leaky",
+   "rc": 1,
+   "correct_errors": 60,
+   "wrong_errors_EMFILE": 240,
+   "other_errors": 0
+  },
+  {
+   "step": "fd-limit-64",
+   "impl": "blood",
+   "rc": 1,
+   "correct_errors": 300,
+   "wrong_errors_EMFILE": 0,
+   "other_errors": 0
+  },
+  {
+   "step": "leaksanitizer-20-dir-entries",
+   "impl": "c-goto",
+   "rc": 1,
+   "summary": "clean",
+   "direct_leaks": 0
+  },
+  {
+   "step": "leaksanitizer-20-dir-entries",
+   "impl": "c-leaky",
+   "rc": 1,
+   "summary": "1310720 byte(s) leaked in 20 allocation(s).",
+   "direct_leaks": 1
+  },
+  {
+   "step": "perf-manifest-200-files",
+   "impl": "c-goto",
+   "median_ms": 21.7,
+   "min_ms": 19.9,
+   "max_ms": 22.2,
+   "mib_hashed": 9.4
+  },
+  {
+   "step": "perf-manifest-200-files",
+   "impl": "c-leaky",
+   "median_ms": 21.8,
+   "min_ms": 20.0,
+   "max_ms": 24.5,
+   "mib_hashed": 9.4
+  },
+  {
+   "step": "perf-manifest-200-files",
+   "impl": "blood",
+   "median_ms": 22.0,
+   "min_ms": 20.1,
+   "max_ms": 23.4,
+   "mib_hashed": 9.4
+  },
+  {
+   "step": "loc-verify_file",
+   "c_goto_variant_loc": 20,
+   "blood_loc": 17,
+   "note": "non-blank, non-comment lines of the function that owns the descriptor and the buffer"
+  }
+ ]
+}

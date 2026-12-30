@@ -1,0 +1,10 @@
+error[E0502]: cannot borrow `*c` as mutable because it is also borrowed as immutable
+  --> warehouse.rs:58:13
+   |
+56 |         let label = &c.names[i];
+   |                      ------- immutable borrow occurs here
+57 |         if c.stock[i] < floor {
+58 |             c.restock(i, floor - c.stock[i]);
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here
+59 |             c.note(format!("restocked {label}"));
+   |                                       ------- immutable borrow later used here

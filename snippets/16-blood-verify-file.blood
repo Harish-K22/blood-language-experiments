@@ -1,0 +1,20 @@
+/// Streams `path` through CRC-32 in 64 KiB chunks. The descriptor is closed on every exit
+/// path - success, read error, early return - because `defer` runs on all of them and `Fd`
+/// is a linear type: a path that forgets to release it does not compile.
+pub fn verify_file(table: [u32], path: str, want: u32) -> Verdict needs { std.sys.Fs } {
+    let fd = try { std.sys.Fs.open(path, std.sys.OpenHow.Read)? } catch {
+        std.sys.IoError { kind, .. } => return if kind is .NotFound { Verdict.Missing } else { Verdict.Error { why: why_of(kind) } }
+    }
+    defer std.sys.Fs.close_quiet(move fd)
+    let chunk = std.bytes.Bytes.with_capacity(65536)
+    let crc: u32 = 0xFFFFFFFF
+    while true {
+        chunk.clear()
+        let n = try { std.sys.Fs.read_some(fd, mut chunk)? } catch {
+            std.sys.IoError { kind, .. } => return Verdict.Error { why: why_of(kind) }
+        }
+        if n == 0 { break }
+        crc = crc32_update(table, crc, chunk.view_of())
+    }
+    if (crc ^ 0xFFFFFFFF) == want { Verdict.Ok } else { Verdict.Fail }
+}

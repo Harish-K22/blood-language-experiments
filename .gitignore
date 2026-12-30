@@ -1,0 +1,22 @@
+# build products and caches (recorded evidence under results/ is kept)
+__pycache__/
+*.pyc
+*.o
+*.a
+*.so
+*.rlib
+*.rmeta
+*.stripped
+.blood/
+scratch/
+venv/
+.venv/
+# generated inputs (regenerated from fixed seeds)
+input_100k.txt
+# editor / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+# local archives
+*.zip

@@ -1,0 +1,5 @@
+  fail cases=8 seed=7: assertion_failed: 0 < 2147483648
+  original: bt1_85_sched.delays never decrease (this one is expected to fail: the bug is in delay_buggy)_7_487_24
+  shrink: 192/192 probes
+  reduced: bt1_85_sched.delays never decrease (this one is expected to fail: the bug is in delay_buggy)_7_63_24
+  rerun: blood test --replay 'bt1_85_sched.delays never decrease (this one is expected to fail: the bug is in delay_buggy)_7_63_24' --engine vm

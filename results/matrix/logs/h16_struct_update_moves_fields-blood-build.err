@@ -1,0 +1,9 @@
+[access] rejected live_view: cannot mutate or move `old` while view `w` borrows it (borrowed at expr 5) — finish using `w` first or `.clone()` it (h16:h16.run) at main.blood:8:13 (expr 8)
+ --> main.blood:8:13
+  |
+8 |     let n = S { b: 2, ..old }
+ at main.blood:7:13 (expr 5): `w` borrows `old` here
+ --> main.blood:7:13
+  |
+7 |     let w = old.a
+error: 1 definition(s) refused

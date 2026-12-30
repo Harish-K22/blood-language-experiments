@@ -1,0 +1,15 @@
+error[E0505]: cannot move out of `p` because it is borrowed
+ --> main.rs:5:13
+  |
+3 |     let p = P { name: "n".to_string() };
+  |         - binding `p` declared here
+4 |     let r = &p.name;
+  |             ------- borrow of `p.name` occurs here
+5 |     let q = p;
+  |             ^ move out of `p` occurs here
+6 |     println!("{} {}", r, q.name);
+  |                       - borrow later used here
+
+error: aborting due to previous error
+
+For more information about this error, try `rustc --explain E0505`.

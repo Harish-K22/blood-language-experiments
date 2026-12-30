@@ -1,0 +1,14 @@
+namespace c12
+
+pub struct Cursor { text: view str, pos: u64 }
+
+pub fn run() -> u64 {
+    let s: str = "hello-and-long-enough-to-live-on-the-heap"
+    let c = Cursor { text: s, pos: 0 }
+    s.push("!")
+    c.text.len() + c.pos
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${run()}\n")?
+}

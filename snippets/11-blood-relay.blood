@@ -1,0 +1,26 @@
+/// Sends `job`, retrying with exponential backoff plus jitter, and appends one audit line per
+/// attempt. Every service it uses is named in `needs` (a few documented escape hatches, such as
+/// `dbg` and `std.perf.now_ns`, are not services and are not listed).
+pub fn relay(job: Job, p: Policy, audit_path: str) -> Outcome
+    needs { Transport, std.sys.Clock, std.sys.Random, std.sys.Fs }
+    fails { AuditFailed, std.os.Errno }
+{
+    loop (attempt: u64 = 1) {
+        let at = std.sys.Clock.now()
+        let receipt: Option<u64> = try { .Some(Transport.send(job, attempt)?) } catch {
+            Refused { .. } => .None
+            TimedOut { .. } => .None
+        }
+        if receipt is .Some(id) {
+            audit(audit_path, "$at attempt=$attempt ok receipt=$id\n")?
+            break Outcome.Delivered { receipt: id, attempts: attempt }
+        }
+        audit(audit_path, "$at attempt=$attempt failed\n")?
+        if attempt >= p.max_attempts { break Outcome.GaveUp { attempts: attempt } }
+        let base = p.base_ms
+        let jitter = if std.rand.Bound.check(base) is .Some(b) { std.rand.below(b)? } else { 0 }
+        let wait = backoff_ms(p, attempt) + jitter
+        std.sys.Clock.sleep(std.time.millis(wait.to_i64()))
+        continue(attempt + 1)
+    }
+}

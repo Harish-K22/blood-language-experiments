@@ -1,0 +1,41 @@
+step,impl,ok,wall_ms,bytes,err,summary,raw_bytes,stripped_bytes,linked_libs,kernel,agree,result,median_ms,min_ms,max_ms,mib_per_s,vs_clang_O2_v3,max_rss_kib
+build,gcc-O2,True,68,16432,,,,,,,,,,,,,,
+build,gcc-O3-v3,True,75,16432,,,,,,,,,,,,,,
+build,clang-O2-v3,True,129,16496,,,,,,,,,,,,,,
+build,clang-O3-v3,True,85,16496,,,,,,,,,,,,,,
+build,clang-O2-v3-checked,True,96,16496,,,,,,,,,,,,,,
+build,blood-release,True,1008,256344,,,,,,,,,,,,,,
+blood-tests,,True,,,,['ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0'],,,,,,,,,,,,
+binary,gcc-O2,,,,,,16432,14472,ld-linux-x86-64.so.2 libc.so.6,,,,,,,,,
+binary,gcc-O3-v3,,,,,,16432,14472,ld-linux-x86-64.so.2 libc.so.6,,,,,,,,,
+binary,clang-O2-v3,,,,,,16496,14584,ld-linux-x86-64.so.2 libc.so.6,,,,,,,,,
+binary,clang-O3-v3,,,,,,16496,14584,ld-linux-x86-64.so.2 libc.so.6,,,,,,,,,
+binary,clang-O2-v3-checked,,,,,,16496,14584,ld-linux-x86-64.so.2 libc.so.6,,,,,,,,,
+binary,blood-release,,,,,,256344,256344,ld-linux-x86-64.so.2 libc.so.6,,,,,,,,,
+cross-check,,,,,,,,,,crc32,True,674355753,,,,,,
+cross-check,,,,,,,,,,fnv,True,17873638157350402282,,,,,,
+cross-check,,,,,,,,,,hist,True,538935189,,,,,,
+kernel-time,gcc-O2,,,,,,,,,crc32,,,65.37,60.08,65.82,489,1.03,
+kernel-time,gcc-O3-v3,,,,,,,,,crc32,,,63.88,60.29,65.72,501,1.01,
+kernel-time,clang-O2-v3,,,,,,,,,crc32,,,63.33,60.15,65.72,505,1.0,
+kernel-time,clang-O3-v3,,,,,,,,,crc32,,,63.15,60.03,67.0,507,1.0,
+kernel-time,clang-O2-v3-checked,,,,,,,,,crc32,,,63.54,60.06,67.33,504,1.0,
+kernel-time,blood-release,,,,,,,,,crc32,,,65.42,60.21,66.66,489,1.03,
+kernel-time,gcc-O2,,,,,,,,,fnv,,,32.88,30.11,33.51,973,1.0,
+kernel-time,gcc-O3-v3,,,,,,,,,fnv,,,32.89,30.12,33.5,973,1.0,
+kernel-time,clang-O2-v3,,,,,,,,,fnv,,,32.75,30.07,33.98,977,1.0,
+kernel-time,clang-O3-v3,,,,,,,,,fnv,,,32.72,30.14,33.76,978,1.0,
+kernel-time,clang-O2-v3-checked,,,,,,,,,fnv,,,32.76,30.18,34.38,977,1.0,
+kernel-time,blood-release,,,,,,,,,fnv,,,32.78,30.19,34.1,976,1.0,
+kernel-time,gcc-O2,,,,,,,,,hist,,,16.84,15.42,18.27,1900,1.82,
+kernel-time,gcc-O3-v3,,,,,,,,,hist,,,9.68,9.11,10.05,3306,1.05,
+kernel-time,clang-O2-v3,,,,,,,,,hist,,,9.25,8.55,9.59,3458,1.0,
+kernel-time,clang-O3-v3,,,,,,,,,hist,,,9.3,8.61,9.6,3439,1.01,
+kernel-time,clang-O2-v3-checked,,,,,,,,,hist,,,14.38,13.15,14.79,2225,1.55,
+kernel-time,blood-release,,,,,,,,,hist,,,11.52,10.53,11.59,2779,1.24,
+startup,gcc-O2,,,,,,,,,,,,0.58,,,,,1756
+startup,gcc-O3-v3,,,,,,,,,,,,0.53,,,,,1760
+startup,clang-O2-v3,,,,,,,,,,,,0.54,,,,,1760
+startup,clang-O3-v3,,,,,,,,,,,,0.54,,,,,1756
+startup,clang-O2-v3-checked,,,,,,,,,,,,0.56,,,,,1756
+startup,blood-release,,,,,,,,,,,,0.58,,,,,1932

@@ -1,0 +1,13 @@
+error[E0502]: cannot borrow `*v` as mutable because it is also borrowed as immutable
+ --> main.rs:3:16
+  |
+2 |     let w = &v[0];
+  |              - immutable borrow occurs here
+3 |     if n > 0 { rb(v, n - 1); }
+  |                ^^^^^^^^^^^^ mutable borrow occurs here
+4 |     w.len()
+  |     - immutable borrow later used here
+
+error: aborting due to previous error
+
+For more information about this error, try `rustc --explain E0502`.

@@ -1,0 +1,99 @@
+namespace outbox
+
+/// Fails the first `job.id` attempts (alternating timeout / 503), then succeeds.
+layer Transport.Scripted: Transport {
+    fn send(job: Job, attempt: u64) -> u64 fails { Refused, TimedOut } {
+        if attempt <= job.id {
+            if attempt % 2 == 0 { fail Refused { code: 503 } } else { fail TimedOut {} }
+        } else {
+            job.id * 100 + attempt
+        }
+    }
+}
+
+priv fn policy() -> Policy { Policy { max_attempts: 4, base_ms: 100, cap_ms: 1000 } }
+
+priv fn ms(n: u64) -> u64 { n * 1000000 }
+
+test "a healthy transport delivers on the first attempt without sleeping" {
+    provide { std.sys.Clock.Test, std.sys.Random.Fixed, std.sys.MemFs, Transport.Scripted } {
+        let out = relay(Job { id: 0, body: "x" }, policy(), "/audit.log")?
+        assert out == Outcome.Delivered { receipt: 1, attempts: 1 }
+        assert std.sys.Clock.Test.reading() == 0
+        assert std.sys.Fs.read_text("/audit.log")? == "0 attempt=1 ok receipt=1\n"
+    }
+}
+
+test "two failures back off 100 ms then 200 ms, plus the jitter, on the virtual clock" {
+    provide { std.sys.Clock.Test, std.sys.Random.Fixed, std.sys.MemFs, Transport.Scripted } {
+        let j = std.rand.below(100)?
+        let out = relay(Job { id: 2, body: "x" }, policy(), "/audit.log")?
+        assert out == Outcome.Delivered { receipt: 203, attempts: 3 }
+        assert std.sys.Clock.Test.reading() == ms(300 + 2 * j)
+        let t2 = ms(100 + j)
+        let t3 = ms(300 + 2 * j)
+        let want = "0 attempt=1 failed\n$t2 attempt=2 failed\n$t3 attempt=3 ok receipt=203\n"
+        assert std.sys.Fs.read_text("/audit.log")? == want
+    }
+}
+
+test "it gives up after max_attempts and sleeps between attempts only" {
+    provide { std.sys.Clock.Test, std.sys.Random.Fixed, std.sys.MemFs, Transport.Scripted } {
+        let j = std.rand.below(100)?
+        let out = relay(Job { id: 9, body: "x" }, policy(), "/audit.log")?
+        assert out == Outcome.GaveUp { attempts: 4 }
+        assert std.sys.Clock.Test.reading() == ms(100 + 200 + 400 + 3 * j)
+    }
+}
+
+test "the cap bounds every delay" {
+    provide { std.sys.Clock.Test, std.sys.Random.Fixed, std.sys.MemFs, Transport.Scripted } {
+        let p = Policy { max_attempts: 4, base_ms: 400, cap_ms: 500 }
+        let j = std.rand.below(400)?
+        let _ = relay(Job { id: 9, body: "x" }, p, "/audit.log")?
+        assert std.sys.Clock.Test.reading() == ms(400 + 500 + 500 + 3 * j)
+    }
+}
+
+test "an unwritable audit trail fails the relay instead of being ignored" {
+    provide { std.sys.Clock.Test, std.sys.Random.Fixed, std.sys.Fs.Empty, Transport.Scripted } {
+        let r: u64 = try { let _ = relay(Job { id: 0, body: "x" }, policy(), "/audit.log")?; 0 } catch {
+            AuditFailed { .. } => 1
+            std.os.Errno { .. } => 2
+        }
+        assert r == 1
+    }
+}
+
+test "the same inputs give the same audit text and the same final time" {
+    let a = transcript()?
+    let b = transcript()?
+    assert a == b
+}
+
+priv fn transcript() -> str fails { AuditFailed, std.os.Errno, std.sys.IoError, std.Malformed } {
+    provide { std.sys.Clock.Test, std.sys.Random.Fixed, std.sys.MemFs, Transport.Scripted } {
+        let _ = relay(Job { id: 3, body: "x" }, policy(), "/audit.log")?
+        let t = std.sys.Clock.Test.reading()
+        "${std.sys.Fs.read_text("/audit.log")?}end=$t"
+    }
+}
+
+test "for any policy: attempts are bounded, one audit line per attempt, time is the sum of delays" (seed: u64, mut t: std.Tape) {
+    provide { std.sys.Clock.Test, std.sys.Random.Fixed, std.sys.MemFs, Transport.Scripted } {
+        let base = t.pick(50) + 1
+        let cap = base + t.pick(500)
+        let max = t.pick(8) + 1
+        let id = t.pick(12)
+        let p = Policy { max_attempts: max, base_ms: base, cap_ms: cap }
+        let j = std.rand.below(std.rand.Bound(base))?
+        let out = relay(Job { id, body: "x" }, p, "/audit.log")?
+        let attempts = if out is .Delivered { receipt: _, attempts: a } { a } else if out is .GaveUp { attempts: a } { a } else { 0 }
+        assert attempts >= 1 && attempts <= max
+        let lines = std.sys.Fs.read_text("/audit.log")?.lines()
+        assert lines.len() == attempts
+        let want: u64 = 0
+        for k in 1..attempts { want += backoff_ms(p, k) + j }
+        assert std.sys.Clock.Test.reading() == ms(want)
+    }
+}

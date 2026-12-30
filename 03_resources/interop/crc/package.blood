@@ -1,0 +1,4 @@
+Package {
+    name: "crc"
+    ffi: Ffi { symbols: ["crc_*"] }
+}

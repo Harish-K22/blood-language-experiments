@@ -1,0 +1,14 @@
+namespace h15
+
+pub fn id(x: view str) -> view str { x }
+
+pub fn run() -> u64 {
+    let v: Vec<str> = ["a-long-string-that-lives-on-the-heap-xx"]
+    let w = id(v[0])
+    v.clear()
+    w.len()
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${run()}\n")?
+}

@@ -1,0 +1,16 @@
+namespace c15b
+
+pub struct Row { n: u64, name: str }
+
+pub fn run() -> u64 {
+    let v: Vec<Row> = [Row { n: 1, name: "a-long-name-that-needs-the-heap-xxxx" }, Row { n: 2, name: "b" }]
+    let i: u64 = 0
+    let j: u64 = 0
+    let a = v[i]
+    v[j] = Row { n: 0, name: "replacement" }
+    a.name.len()
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${run()}\n")?
+}

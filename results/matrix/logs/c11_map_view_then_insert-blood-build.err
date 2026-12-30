@@ -1,0 +1,9 @@
+[access] rejected live_view: cannot mutate or move `m` while view `r` borrows it (borrowed at expr 8) — finish using `r` first or `.clone()` it (c11:c11.run) at main.blood:7:5 (expr 12)
+ --> main.blood:7:5
+  |
+7 |     m.insert("z", "q")
+ at main.blood:6:13 (expr 8): `r` borrows `m` here
+ --> main.blood:6:13
+  |
+6 |     let r = m.get_view("k")
+error: 1 definition(s) refused

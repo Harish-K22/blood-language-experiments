@@ -1,0 +1,15 @@
+namespace c08c
+
+pub fn pick(a: str, b: str) -> view str { a }
+
+pub fn run() -> str {
+    let a: str = "left"
+    let b: str = "right-and-long-enough-to-live-on-the-heap"
+    let r = pick(a, b)
+    b.push("!")
+    "$r ${b.len()}"
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${run()}\n")?
+}

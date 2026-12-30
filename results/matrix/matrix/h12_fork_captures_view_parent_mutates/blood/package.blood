@@ -1,0 +1,5 @@
+Package {
+    name: "h12"
+    version: "0.1.0"
+    entry: "h12.main"
+}

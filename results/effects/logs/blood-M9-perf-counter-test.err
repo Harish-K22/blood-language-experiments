@@ -1,0 +1,12 @@
+query-v2 test scope=workspace
+outbox.for any policy: attempts are bounded, one audit line per attempt, time is the sum of delays (depth 0, Direct) native
+  fail cases=5 seed=4: blood failure: assert failed in outbox:outbox.for any policy: attempts are bounded, one audit line per attempt, time is the sum of delays (main_tests.blood:97)
+1221000000 != 1227000000
+
+  rerun: blood test 'outbox.for any policy: attempts are bounded, one audit line per attempt, time is the sum of delays' --seeds 4:1 --engine native
+outbox.two failures back off 100 ms then 200 ms, plus the jitter, on the virtual clock (depth 0, Direct) native
+  fail cases=1: blood failure: assert failed in outbox:outbox.two failures back off 100 ms then 200 ms, plus the jitter, on the virtual clock (main_tests.blood:32)
+372000000 != 370000000
+
+  rerun: blood test 'outbox.two failures back off 100 ms then 200 ms, plus the jitter, on the virtual clock' --engine native
+listed=0 picked=7 executed=7 passed=5 failed=2 skipped=0 refused=0

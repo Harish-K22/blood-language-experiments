@@ -1,0 +1,81 @@
+namespace warehouse
+
+/// Parallel columns: labels, stock counters and an audit trail.
+pub struct Catalog {
+    names: Vec<str>
+    stock: Vec<u64>
+    audit: Vec<str>
+}
+
+@derive(Copy, Show)
+pub struct BadRow { row: u64 }
+
+pub fn Catalog.empty() -> Catalog { Catalog { names: [], stock: [], audit: [] } }
+
+pub fn Catalog.add(mut c: Catalog, move name: str, qty: u64) {
+    c.names.push(name)
+    c.stock.push(qty)
+}
+
+/// Raises item `i` by `n`. Writes only the stock column.
+pub fn Catalog.restock(mut c: Catalog, i: u64, n: u64) { c.stock[i] += n }
+
+/// Appends to the audit trail. Writes only the audit column.
+pub fn Catalog.note(mut c: Catalog, move msg: str) { c.audit.push(msg) }
+
+/// Parses `name,quantity` lines. Blank lines are skipped; row numbers start at 1.
+pub fn parse(text: str) -> Catalog fails { BadRow } {
+    let c = Catalog.empty()
+    let row: u64 = 0
+    for line in text.lines() {
+        row += 1
+        if line.trim().is_empty() { continue }
+        let at = line.find(",") ?? std.u64.MAX
+        if at == std.u64.MAX { fail BadRow { row } }
+        let qty = try { std.num.parse_u64(line[at + 1..].trim())? } catch {
+            std.Malformed { .. } => fail BadRow { row }
+            std.Overflow { .. } => fail BadRow { row }
+        }
+        c.add(line[0..at].trim(), qty)
+    }
+    c
+}
+
+// snippet:report
+/// Raises every item below `floor` to `floor`, logs each restock, and renders one line per item.
+pub fn report(mut c: Catalog, floor: u64) -> Vec<str> {
+    let out: Vec<str> = []
+    for i in 0..c.names.len() {
+        let label = c.names[i]
+        if c.stock[i] < floor {
+            c.restock(i, floor - c.stock[i])
+            c.note("restocked $label")
+        }
+        out.push("$label:${c.stock[i]}")
+    }
+    out
+}
+// end-snippet
+
+pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Env } {
+    try {
+        let args = std.os.args()
+        let floor: u64 = if args.len() > 0 { std.num.parse_u64(args[0])? } else { 10 }
+        let text = std.sys.Stdio.read_all_bytes(std.u64.MAX)?.to_str()?
+        let c = parse(text)?
+        let lines = report(mut c, floor)
+        let out: str = ""
+        for l in lines {
+            out.push(l)
+            out.push("\n")
+        }
+        out.push("restocked=${c.audit.len()}\n")
+        std.sys.Stdio.write_out(out)?
+        0
+    } catch {
+        BadRow { row } => { std.sys.Stdio.eprintln("bad row $row"); 2 }
+        std.Malformed { .. } => { std.sys.Stdio.eprintln("malformed input"); 3 }
+        std.Overflow { .. } => { std.sys.Stdio.eprintln("number too large"); 3 }
+        std.sys.IoError { .. } => { std.sys.Stdio.eprintln("io error"); 4 }
+    }
+}

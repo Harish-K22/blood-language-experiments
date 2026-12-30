@@ -1,0 +1,14 @@
+namespace c07
+
+pub fn pick(a: str, b: str, first: bool) -> view str { if first { a } else { b } }
+
+pub fn run() -> str {
+    let a: str = "left"
+    let b: str = "right"
+    let r = pick(a, b, false)
+    r.to_owned()
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${run()}\n")?
+}

@@ -1,0 +1,9 @@
+[access] rejected live_view: cannot mutate or move `s` while view `parts` borrows it (borrowed at expr 3) — finish using `parts` first or `.clone()` it (c19:c19.run) at main.blood:6:5 (expr 7)
+ --> main.blood:6:5
+  |
+6 |     s.clear()
+ at main.blood:5:32 (expr 3): `parts` borrows `s` here
+ --> main.blood:5:32
+  |
+5 |     let parts: Vec<view str> = s.split_views(",")
+error: 1 definition(s) refused

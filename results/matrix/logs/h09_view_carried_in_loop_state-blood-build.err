@@ -1,0 +1,9 @@
+[access] rejected live_view: cannot mutate or move `v` while view `cur` borrows it (borrowed at expr 4) — finish using `cur` first or `.clone()` it (h09:h09.run) at main.blood:7:9 (expr 17)
+ --> main.blood:7:9
+  |
+7 |         v.push("b")
+ at main.blood:5:27 (expr 4): `cur` borrows `v` here
+ --> main.blood:5:27
+  |
+5 |     loop (cur: view str = v[0], i: u64 = 0) {
+error: 1 definition(s) refused

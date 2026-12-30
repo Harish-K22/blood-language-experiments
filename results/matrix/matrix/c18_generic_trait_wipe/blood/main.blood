@@ -1,0 +1,20 @@
+namespace c18
+
+pub trait Wipe { fn wipe(mut x: Self); }
+
+impl Wipe for Vec<str> {
+    fn wipe(mut x: Self) { x.clear() }
+}
+
+pub fn go<T: Wipe>(mut t: T) { t.wipe() }
+
+pub fn run() -> u64 {
+    let v: Vec<str> = ["a-long-string-that-lives-on-the-heap-xx"]
+    let w = v[0]
+    go(mut v)
+    w.len()
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${run()}\n")?
+}

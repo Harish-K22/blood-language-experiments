@@ -1,0 +1,307 @@
+[
+ {
+  "file": "01-blood-report.blood",
+  "title": "Blood: hold a label while helpers run (accepted)",
+  "source": "01_ownership/app/blood/main.blood",
+  "from_line": 45,
+  "lines": 13,
+  "sha256": "04099161dc0db7ca",
+  "evidence_rows_found": [
+   true,
+   true,
+   true
+  ],
+  "note": ""
+ },
+ {
+  "file": "02-rust-report-naive.rs",
+  "title": "Rust: the direct translation (refused, E0502)",
+  "source": "01_ownership/app/rust/warehouse.rs",
+  "from_line": 52,
+  "lines": 13,
+  "sha256": "75ece7d4b359d091",
+  "evidence_rows_found": [
+   true
+  ],
+  "note": ""
+ },
+ {
+  "file": "03-rust-report-clone.rs",
+  "title": "Rust workaround 1: clone the label",
+  "source": "01_ownership/app/rust/warehouse.rs",
+  "from_line": 68,
+  "lines": 13,
+  "sha256": "347c371f9b94b3d0",
+  "evidence_rows_found": [
+   true,
+   true
+  ],
+  "note": ""
+ },
+ {
+  "file": "04-rust-report-split.rs",
+  "title": "Rust workaround 2: helpers take the column, not the struct",
+  "source": "01_ownership/app/rust/warehouse.rs",
+  "from_line": 84,
+  "lines": 14,
+  "sha256": "6d66965c782a0018",
+  "evidence_rows_found": [
+   true,
+   true
+  ],
+  "note": ""
+ },
+ {
+  "file": "05-blood-sibling-field.blood",
+  "title": "Blood: a view of one field survives a helper that writes another",
+  "source": "results/matrix/matrix/c02_helper_sibling_field/blood/main.blood",
+  "from_line": 1,
+  "lines": 16,
+  "sha256": "29adc81bf82681e6",
+  "evidence_rows_found": [
+   true
+  ],
+  "note": ""
+ },
+ {
+  "file": "06-blood-branch-return.blood",
+  "title": "Blood: return a view in one branch, mutate in the other (accepted)",
+  "source": "results/matrix/matrix/c13_branch_return_then_mutate/blood/main.blood",
+  "from_line": 1,
+  "lines": 16,
+  "sha256": "7d4110c3d311c4f2",
+  "evidence_rows_found": [
+   true
+  ],
+  "note": ""
+ },
+ {
+  "file": "07-rust-branch-return.rs",
+  "title": "Rust: the same function (refused, E0502)",
+  "source": "results/matrix/matrix/c13_branch_return_then_mutate/rust/main.rs",
+  "from_line": 1,
+  "lines": 9,
+  "sha256": "8e002174da04538b",
+  "evidence_rows_found": [
+   true
+  ],
+  "note": ""
+ },
+ {
+  "file": "08-blood-drift-diagnostic.txt",
+  "title": "Blood: what the downstream author sees after the library edit",
+  "source": "results/drift/logs/check-E1-2.err",
+  "from_line": 1,
+  "lines": 9,
+  "sha256": "84dbadfea1a6551d",
+  "evidence_rows_found": [
+   true
+  ],
+  "note": "recorded output of `blood check`; the library's printed signatures were byte-identical before and after"
+ },
+ {
+  "file": "09-blood-narrowing-refused.blood",
+  "title": "Blood: narrowing a returned view's origin passes `access`, fails in the verifier",
+  "source": "results/matrix/matrix/c08c_inferred_narrow_origin/blood/main.blood",
+  "from_line": 1,
+  "lines": 15,
+  "sha256": "16f9073fd8cfb063",
+  "evidence_rows_found": [
+   true
+  ],
+  "note": ""
+ },
+ {
+  "file": "10-blood-service.blood",
+  "title": "Blood: a service and a layer",
+  "source": "02_effects/blood/main.blood",
+  "from_line": 27,
+  "lines": 15,
+  "sha256": "1a22c264e12aba6b",
+  "evidence_rows_found": [
+   true
+  ],
+  "note": ""
+ },
+ {
+  "file": "11-blood-relay.blood",
+  "title": "Blood: the relay; every dependency is in `needs`",
+  "source": "02_effects/blood/main.blood",
+  "from_line": 61,
+  "lines": 26,
+  "sha256": "74df1ac35f9f5b49",
+  "evidence_rows_found": [
+   true
+  ],
+  "note": ""
+ },
+ {
+  "file": "12-python-relay.py",
+  "title": "Python: the same relay with injected dependencies",
+  "source": "02_effects/python/relay.py",
+  "from_line": 75,
+  "lines": 19,
+  "sha256": "84db749e1ac46de4",
+  "evidence_rows_found": [
+   true
+  ],
+  "note": ""
+ },
+ {
+  "file": "13-blood-hidden-effect-refused.txt",
+  "title": "Blood: a pure helper that grows a clock read is refused",
+  "source": "results/effects/logs/blood-M1-clock-test.err",
+  "from_line": 9,
+  "lines": 4,
+  "sha256": "99b2b7088ad7bdb5",
+  "evidence_rows_found": [
+   true
+  ],
+  "note": "recorded output of `blood test` on the M1 mutant"
+ },
+ {
+  "file": "14-blood-property-shrink.txt",
+  "title": "Blood: a failing property, shrunk, with a replay command",
+  "source": "results/sched/logs/property-seeds.err",
+  "from_line": 3,
+  "lines": 5,
+  "sha256": "cc269f72335e0c16",
+  "evidence_rows_found": [
+   true
+  ],
+  "note": ""
+ },
+ {
+  "file": "15-blood-native-refusal.txt",
+  "title": "Blood: the native engine refuses to fake a deterministic scheduler",
+  "source": "results/sched/logs/responds-native.err",
+  "from_line": 4,
+  "lines": 1,
+  "sha256": "1c30456e079405cb",
+  "evidence_rows_found": [
+   true
+  ],
+  "note": ""
+ },
+ {
+  "file": "22-rust-e0502-output.txt",
+  "title": "Rust: what the naive warehouse report is refused with",
+  "source": "results/app/logs/rust-naive-build.err",
+  "from_line": 1,
+  "lines": 10,
+  "sha256": "03ef6074c3f6469b",
+  "evidence_rows_found": [
+   true
+  ],
+  "note": ""
+ },
+ {
+  "file": "23-blood-linear-fd-refusal.txt",
+  "title": "Blood: a path that forgets to close the descriptor does not compile",
+  "source": "results/hazards/logs/r1_fd_leak_on_error_path-blood-build.err",
+  "from_line": 1,
+  "lines": 9,
+  "sha256": "33b41edd993a98b3",
+  "evidence_rows_found": [
+   true
+  ],
+  "note": ""
+ },
+ {
+  "file": "24-asan-use-after-free.txt",
+  "title": "C: AddressSanitizer on the use-after-free",
+  "source": "results/hazards/logs/r4_heap_use_after_free-c-san-run.err",
+  "from_line": 1,
+  "lines": 4,
+  "sha256": "e462b1de47ec4e52",
+  "evidence_rows_found": [
+   true
+  ],
+  "note": ""
+ },
+ {
+  "file": "25-blood-bounds-trap.txt",
+  "title": "Blood: the out-of-bounds write is a deterministic trap (exit 101)",
+  "source": "results/hazards/logs/r6_heap_overflow_write-blood-run.err",
+  "from_line": 1,
+  "lines": 1,
+  "sha256": "54d7d8c048e91c3e",
+  "evidence_rows_found": [
+   true
+  ],
+  "note": ""
+ },
+ {
+  "file": "16-blood-verify-file.blood",
+  "title": "Blood: stream a file; the descriptor is released on every path",
+  "source": "03_resources/blood/verify/main.blood",
+  "from_line": 40,
+  "lines": 20,
+  "sha256": "3c0cce27c14d97b6",
+  "evidence_rows_found": [
+   true,
+   true
+  ],
+  "note": ""
+ },
+ {
+  "file": "17-c-verify-file-leaky.c",
+  "title": "C: the same function with two early returns that leak",
+  "source": "03_resources/c/verify.c",
+  "from_line": 40,
+  "lines": 16,
+  "sha256": "a4afeeba135d9ab0",
+  "evidence_rows_found": [
+   true
+  ],
+  "note": ""
+ },
+ {
+  "file": "18-c-verify-file-goto.c",
+  "title": "C: the same function with goto cleanup",
+  "source": "03_resources/c/verify.c",
+  "from_line": 59,
+  "lines": 20,
+  "sha256": "0bac894134204660",
+  "evidence_rows_found": [
+   true
+  ],
+  "note": ""
+ },
+ {
+  "file": "19-c-stale-descriptor.c",
+  "title": "C: a stale descriptor silently reads another file",
+  "source": "results/hazards/cases/r3_stale_descriptor_reads_other_file/c/main.c",
+  "from_line": 1,
+  "lines": 14,
+  "sha256": "46fb9f05e16c0930",
+  "evidence_rows_found": [
+   true
+  ],
+  "note": ""
+ },
+ {
+  "file": "20-blood-kernels.blood",
+  "title": "Blood: the three benchmark kernels",
+  "source": "03_resources/blood/bench/main.blood",
+  "from_line": 28,
+  "lines": 27,
+  "sha256": "9e728870f5a8d3aa",
+  "evidence_rows_found": [
+   true
+  ],
+  "note": ""
+ },
+ {
+  "file": "21-blood-export.blood",
+  "title": "Blood: a function a C program can call",
+  "source": "03_resources/interop/crc/crc.blood",
+  "from_line": 17,
+  "lines": 13,
+  "sha256": "e88e49f0928547e2",
+  "evidence_rows_found": [
+   true
+  ],
+  "note": ""
+ }
+]

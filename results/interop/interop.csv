@@ -1,0 +1,4 @@
+step,ok,wall_ms,bytes,warnings,rc,output
+build-staticlib,True,1835,717772,,,
+build-host,True,74,,0,,
+run,,5.1,,,0,"checked 1000 buffers on 4 threads, mismatches: 0 | nth(3)=4 trap=0; nth(9)=0 trap=4"

@@ -1,0 +1,15 @@
+/// The remote end. Production wires a real layer; tests wire a scripted one.
+pub service Transport default Transport.Local {
+    fn send(job: Job, attempt: u64) -> u64 fails { Refused, TimedOut };
+}
+
+/// A stand-in for a real network client: job `n` needs `n % 3 + 1` attempts.
+pub layer Transport.Local: Transport {
+    fn send(job: Job, attempt: u64) -> u64 fails { Refused, TimedOut } {
+        if attempt <= job.id % 3 {
+            if attempt % 2 == 0 { fail Refused { code: 503 } } else { fail TimedOut {} }
+        } else {
+            job.id * 100 + attempt
+        }
+    }
+}

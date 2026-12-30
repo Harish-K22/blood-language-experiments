@@ -1,0 +1,70 @@
+{
+ "facts": {
+  "blood": "blood 0.0.28 (#de7e0ab5, store vintage #b6a0044a)",
+  "rustc": "rustc 1.75.0 (82e1608df 2023-12-21) (built from a source tarball)",
+  "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0",
+  "clang": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+  "python": "Python 3.12.3",
+  "loadavg_start": 0.42822265625,
+  "cpus": 16,
+  "cpu": "AMD Ryzen 7 5800H with Radeon Graphics",
+  "kernel": "5.15.167.4-microsoft-standard-WSL2",
+  "loadavg_end": 0.42822265625
+ },
+ "rows": [
+  {
+   "step": "scheduler",
+   "test": "responds",
+   "engine": "vm",
+   "ok": true,
+   "summary": "ok listed=0 picked=2 executed=2 passed=2 failed=0 skipped=0 refused=0",
+   "refusal": "",
+   "wall_ms": 963
+  },
+  {
+   "step": "scheduler",
+   "test": "timeout",
+   "engine": "vm",
+   "ok": true,
+   "summary": "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0",
+   "refusal": "",
+   "wall_ms": 426
+  },
+  {
+   "step": "scheduler",
+   "test": "responds",
+   "engine": "native",
+   "ok": false,
+   "summary": "listed=0 picked=2 executed=0 passed=0 failed=0 skipped=0 refused=2",
+   "refusal": "the test runs VM fibers (Tasks.Deterministic or SimClock); a native run executes fiber_spawn inline and fiber_sleep as a no-op, so it tests no interleaving: use --engine vm",
+   "wall_ms": 119
+  },
+  {
+   "step": "scheduler",
+   "test": "timeout",
+   "engine": "native",
+   "ok": false,
+   "summary": "listed=0 picked=1 executed=0 passed=0 failed=0 skipped=0 refused=1",
+   "refusal": "the test runs VM fibers (Tasks.Deterministic or SimClock); a native run executes fiber_spawn inline and fiber_sleep as a no-op, so it tests no interleaving: use --engine vm",
+   "wall_ms": 125
+  },
+  {
+   "step": "property",
+   "ok": false,
+   "found": true,
+   "seed": "7",
+   "assertion": "assertion_failed: 0 < 2147483648",
+   "shrink": "192/192 probes",
+   "original_token_suffix": "7_487_24",
+   "reduced_token_suffix": "_7_63_24",
+   "wall_ms": 379
+  },
+  {
+   "step": "replay",
+   "ok": false,
+   "reproduced": true,
+   "assertion": "0 < 2147483648",
+   "wall_ms": 158
+  }
+ ]
+}

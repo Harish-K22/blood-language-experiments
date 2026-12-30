@@ -1,0 +1,12 @@
+namespace c06
+
+pub fn shout(a: str) -> view str {
+    let s: str = "up-$a"
+    s
+}
+
+pub fn run() -> u64 { shout("x").len() }
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${run()}\n")?
+}

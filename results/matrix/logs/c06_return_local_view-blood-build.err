@@ -1,0 +1,10 @@
+[access] rejected view_escapes: borrowed view (borrowed at expr 8) (c06:c06.shout) at main.blood:5:5 (expr 8)
+ --> main.blood:5:5
+  |
+5 |     s
+ at main.blood:5:5 (expr 8): borrows `s` here
+ --> main.blood:5:5
+  |
+5 |     s
+  hint: the view borrows local `s` past its scope: keep an owned copy (`.to_owned()` on a `view`, `.to_vec()` on a `[T]` slice, or `.clone()` on a `str` slice or borrowed value; a local cannot escape via `from`), or `move` `s` if it is owned
+error: 1 definition(s) refused

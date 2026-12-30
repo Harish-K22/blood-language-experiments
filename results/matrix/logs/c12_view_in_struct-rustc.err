@@ -1,0 +1,13 @@
+error[E0502]: cannot borrow `s` as mutable because it is also borrowed as immutable
+ --> main.rs:5:5
+  |
+4 |     let c = Cursor { text: &s, pos: 0 };
+  |                            -- immutable borrow occurs here
+5 |     s.push('!');
+  |     ^^^^^^^^^^^ mutable borrow occurs here
+6 |     println!("{} {}", c.text, c.pos);
+  |                       ------ immutable borrow later used here
+
+error: aborting due to previous error
+
+For more information about this error, try `rustc --explain E0502`.

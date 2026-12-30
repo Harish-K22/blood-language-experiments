@@ -1,0 +1,14 @@
+namespace h06
+
+pub fn head(v: Vec<str>) -> Option<view str> { v.get_view(0) }
+
+pub fn run() -> u64 {
+    let v: Vec<str> = ["a-long-string-that-lives-on-the-heap-xx"]
+    let h = head(v)
+    v.clear()
+    if h is .Some(s) { s.len() } else { 0 }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${run()}\n")?
+}

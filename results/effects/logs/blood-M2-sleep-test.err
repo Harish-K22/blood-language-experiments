@@ -1,0 +1,20 @@
+query-v2 test scope=workspace
+outbox.a healthy transport delivers on the first attempt without sleeping (depth 0, Direct) unprepared
+outbox.an unwritable audit trail fails the relay instead of being ignored (depth 0, Direct) unprepared
+outbox.for any policy: attempts are bounded, one audit line per attempt, time is the sum of delays (depth 0, Direct) unprepared
+outbox.it gives up after max_attempts and sleeps between attempts only (depth 0, Direct) unprepared
+outbox.the cap bounds every delay (depth 0, Direct) unprepared
+outbox.the same inputs give the same audit text and the same final time (depth 0, Direct) unprepared
+outbox.two failures back off 100 ms then 200 ms, plus the jitter, on the virtual clock (depth 0, Direct) unprepared
+refused outbox.a healthy transport delivers on the first attempt without sleeping: [check] rejected service_wiring: this call needs `std.sys.Clock`, which the enclosing definition does not hold — write `needs { std.sys.Clock }` on it, or provide it at the root (outbox.backoff_ms) at main.blood:46:5 (expr 1)
+  --> main.blood:46:5
+   |
+46 |     std.sys.Clock.sleep(std.time.millis(20))
+  hint: add `needs { std.sys.Clock }` after the return type (`fn f(...) -> R needs { std.sys.Clock }`), or at `main` or `test` provide a layer (`provide { MyLayer } { ... }`) or an `extern service` directly
+refused outbox.an unwritable audit trail fails the relay instead of being ignored: same as above
+refused outbox.for any policy: attempts are bounded, one audit line per attempt, time is the sum of delays: same as above
+refused outbox.it gives up after max_attempts and sleeps between attempts only: same as above
+refused outbox.the cap bounds every delay: same as above
+refused outbox.the same inputs give the same audit text and the same final time: same as above
+refused outbox.two failures back off 100 ms then 200 ms, plus the jitter, on the virtual clock: same as above
+listed=0 picked=7 executed=0 passed=0 failed=0 skipped=0 refused=7

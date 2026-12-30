@@ -1,0 +1,2 @@
+checked 1000 buffers on 4 threads, mismatches: 0
+nth(3)=4 trap=0; nth(9)=0 trap=4

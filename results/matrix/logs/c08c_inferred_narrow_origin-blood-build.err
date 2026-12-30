@@ -1,0 +1,5 @@
+[lower] unsupported ownership: BIR ownership rule LenderKilled: the compiler can't rule out that a view is still used after the value it points into is changed, moved or freed: keep a copy instead (`.clone()`, `.to_owned()` on a `view`, `.to_vec()` on a `[T]` slice), give a temporary value its own `let`, or finish with the view first (c08c:c08c.run) at main.blood:9:5 (expr 9)
+ --> main.blood:9:5
+  |
+9 |     b.push("!")
+error: 1 definition(s) refused

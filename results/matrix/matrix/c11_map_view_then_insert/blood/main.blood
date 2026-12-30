@@ -1,0 +1,13 @@
+namespace c11
+
+pub fn run() -> u64 {
+    let m: Map<str, str> = Map.new()
+    m.insert("k", "v")
+    let r = m.get_view("k")
+    m.insert("z", "q")
+    if r is .Some(v) { v.len() } else { 0 }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${run()}\n")?
+}

@@ -1,0 +1,11 @@
+namespace c17
+
+pub fn run() -> u64 {
+    let v: Vec<u64> = [1, 2]
+    let out = v.map { x => { v.push(x); x + 1 } }
+    out.len()
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${run()}\n")?
+}

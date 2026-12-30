@@ -1,0 +1,12 @@
+namespace c19
+
+pub fn run() -> u64 {
+    let s: str = "alpha,beta,gamma,delta,epsilon,zeta,eta,theta"
+    let parts: Vec<view str> = s.split_views(",")
+    s.clear()
+    parts.len()
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${run()}\n")?
+}

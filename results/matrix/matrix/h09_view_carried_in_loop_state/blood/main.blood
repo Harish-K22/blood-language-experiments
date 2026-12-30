@@ -1,0 +1,14 @@
+namespace h09
+
+pub fn run() -> u64 {
+    let v: Vec<str> = ["a-long-string-that-lives-on-the-heap-xx"]
+    loop (cur: view str = v[0], i: u64 = 0) {
+        if i == 3 { break cur.len() }
+        v.push("b")
+        continue(cur, i + 1)
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${run()}\n")?
+}

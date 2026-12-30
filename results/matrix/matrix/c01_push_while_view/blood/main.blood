@@ -1,0 +1,12 @@
+namespace c01
+
+pub fn run() -> u64 {
+    let v: Vec<str> = ["a"]
+    let w = v[0]
+    v.push("b")
+    w.len()
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${run()}\n")?
+}

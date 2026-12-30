@@ -1,0 +1,4 @@
+refused outbox.a healthy transport delivers on the first attempt without sleeping: [check] rejected service_wiring: this call needs `std.sys.Clock`, which the enclosing definition does not hold — write `needs { std.sys.Clock }` on it, or provide it at the root (outbox.backoff_ms) at main.blood:47:49 (expr 15)
+  --> main.blood:47:49
+   |
+47 |     std.num.min(p.base_ms << shift, p.cap_ms) + std.sys.Clock.now() % 2

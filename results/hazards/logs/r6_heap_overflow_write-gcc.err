@@ -1,0 +1,4 @@
+main.c: In function 'main':
+main.c:5:27: warning: unused parameter 'argv' [-Wunused-parameter]
+    5 | int main(int argc, char **argv) {
+      |                    ~~~~~~~^~~~

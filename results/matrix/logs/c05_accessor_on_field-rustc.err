@@ -1,0 +1,13 @@
+error[E0502]: cannot borrow `c` as mutable because it is also borrowed as immutable
+  --> main.rs:9:5
+   |
+8  |     let l = label(&c.names, 0);
+   |                   -------- immutable borrow occurs here
+9  |     c.restock(0, 10);
+   |     ^^^^^^^^^^^^^^^^ mutable borrow occurs here
+10 |     println!("{} {}", l, c.stock[0]);
+   |                       - immutable borrow later used here
+
+error: aborting due to previous error
+
+For more information about this error, try `rustc --explain E0502`.

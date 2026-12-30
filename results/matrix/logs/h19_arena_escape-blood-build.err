@@ -1,0 +1,8 @@
+[access] rejected region_escape_return: a slice or view leaves the `Arena` block that supplies it: return an owned value (`.to_owned()` or `.clone()`), or keep the scan inside the block (h19:h19.leak) at main.blood:4:5 (expr 0)
+ --> main.blood:4:5
+  |
+4 |     provide { std.mem.Arena } {
+5 |         let xs: [u64] = std.slice.new(4, 7)
+6 |         xs
+7 |     }
+error: 1 definition(s) refused

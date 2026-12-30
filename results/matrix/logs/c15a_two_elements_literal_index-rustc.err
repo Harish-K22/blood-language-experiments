@@ -1,0 +1,13 @@
+error[E0502]: cannot borrow `v` as mutable because it is also borrowed as immutable
+ --> main.rs:5:5
+  |
+4 |     let a = &v[0];
+  |              - immutable borrow occurs here
+5 |     v[1].n = 9;
+  |     ^ mutable borrow occurs here
+6 |     println!("{} {}", a.name, v[1].n);
+  |                       ------ immutable borrow later used here
+
+error: aborting due to previous error
+
+For more information about this error, try `rustc --explain E0502`.

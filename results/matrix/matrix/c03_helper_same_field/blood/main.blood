@@ -1,0 +1,16 @@
+namespace c03
+
+pub struct Catalog { names: Vec<str>, stock: Vec<u64> }
+
+pub fn Catalog.rename(mut c: Catalog, i: u64) { c.names[i] = "renamed" }
+
+pub fn run() -> str {
+    let c = Catalog { names: ["bolt"], stock: [1] }
+    let l = c.names[0]
+    c.rename(0)
+    "$l ${c.stock[0]}"
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${run()}\n")?
+}

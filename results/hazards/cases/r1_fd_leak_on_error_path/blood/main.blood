@@ -1,0 +1,24 @@
+namespace r1
+
+pub fn first_byte(path: str) -> i64 needs { std.sys.Fs } {
+    let fd = try { std.sys.Fs.open(path, std.sys.OpenHow.Read)? } catch { _ => return -1 }
+    let chunk = std.bytes.Bytes.with_capacity(1)
+    let n = try { std.sys.Fs.read_some(fd, mut chunk)? } catch { _ => return -2 }
+    std.sys.Fs.close_quiet(move fd)
+    n.to_i64()
+}
+
+pub fn run() -> u64 needs { std.sys.Fs } fails { std.sys.IoError } {
+    let total: i64 = 0
+    for _i in 0..200 { total += first_byte("/") }
+    total.to_u64()
+}
+
+pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.Env } {
+    try {
+        std.sys.Stdio.write_out("${run()?}\n")?
+        0
+    } catch {
+        std.sys.IoError { .. } => { std.sys.Stdio.eprintln("io error"); 4 }
+    }
+}

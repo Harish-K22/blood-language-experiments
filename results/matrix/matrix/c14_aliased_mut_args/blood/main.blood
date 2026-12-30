@@ -1,0 +1,16 @@
+namespace c14
+
+pub fn both(mut a: Vec<u64>, mut b: Vec<u64>) {
+    a.push(1)
+    b.push(2)
+}
+
+pub fn run() -> u64 {
+    let v: Vec<u64> = []
+    both(mut v, mut v)
+    v.len()
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${run()}\n")?
+}

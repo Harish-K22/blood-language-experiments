@@ -1,0 +1,17 @@
+namespace h12
+
+pub fn run() -> u64 needs { std.tasks.Tasks } {
+    let v: Vec<str> = ["a-long-string-that-lives-on-the-heap-xx"]
+    let w = v[0]
+    scope {
+        let t = fork { w.len() }
+        v.clear()
+        t.join_ok()
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    provide { std.tasks.PoolTasks } {
+        std.sys.Stdio.write_out("${run()}\n")?
+    }
+}

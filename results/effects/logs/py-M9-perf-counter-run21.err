@@ -1,0 +1,13 @@
+.F.....
+======================================================================
+FAIL: test_gives_up_after_max_attempts_and_sleeps_between_attempts_only (test_relay.RelayTests.test_gives_up_after_max_attempts_and_sleeps_between_attempts_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/blood-lab/out/effects/python/test_relay.py", line 68, in test_gives_up_after_max_attempts_and_sleeps_between_attempts_only
+    self.assertEqual(w.t, ms(100 + 200 + 400 + 3 * j))
+AssertionError: 808000000 != 805000000
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.004s
+
+FAILED (failures=1)

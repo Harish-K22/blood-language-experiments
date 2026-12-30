@@ -1,0 +1,16 @@
+namespace h07
+
+pub fn run() -> u64 {
+    let v: Vec<str> = ["a-long-string-that-lives-on-the-heap-xx"]
+    match v.get_view(0) {
+        .Some(x) => {
+            v.clear()
+            x.len()
+        }
+        .None => 0
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${run()}\n")?
+}

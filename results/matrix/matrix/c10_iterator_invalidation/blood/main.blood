@@ -1,0 +1,15 @@
+namespace c10
+
+pub fn run() -> u64 {
+    let v: Vec<u64> = [1, 2]
+    let total: u64 = 0
+    for x in v {
+        total += x
+        v.push(x)
+    }
+    total
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${run()}\n")?
+}

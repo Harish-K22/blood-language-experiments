@@ -1,0 +1,13 @@
+
+=================================================================
+==27698==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 1310720 byte(s) in 20 object(s) allocated from:
+    #0 0x7fee90cba9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x560e6d7b04cf in verify_file /home/user/blood-lab/out/verify/c/verify.c:43
+    #2 0x560e6d7b04cf in main /home/user/blood-lab/out/verify/c/verify.c:102
+    #3 0x7fee903bf1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 274eec488d230825a136fa9c4d85370fed7a0a5e)
+    #4 0x7fee903bf28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 274eec488d230825a136fa9c4d85370fed7a0a5e)
+    #5 0x560e6d7af484 in _start (/home/user/blood-lab/out/verify/c/verify_leaky_san+0x3484) (BuildId: c392d88bda345c398c213484b43a1b3c9efad4d8)
+
+SUMMARY: AddressSanitizer: 1310720 byte(s) leaked in 20 allocation(s).

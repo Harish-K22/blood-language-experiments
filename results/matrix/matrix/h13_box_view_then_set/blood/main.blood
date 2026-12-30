@@ -1,0 +1,12 @@
+namespace h13
+
+pub fn run() -> u64 {
+    let b: Box<str> = Box.new("a-long-string-that-lives-on-the-heap-xx")
+    let w = b.view()
+    b.set("bb")
+    w.len()
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${run()}\n")?
+}

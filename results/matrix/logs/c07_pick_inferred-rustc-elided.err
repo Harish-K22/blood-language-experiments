@@ -1,0 +1,15 @@
+error[E0106]: missing lifetime specifier
+ --> main.rs:1:43
+  |
+1 | fn pick(a: &str, b: &str, first: bool) -> &str { if first { a } else { b } }
+  |            ----     ----                  ^ expected named lifetime parameter
+  |
+  = help: this function's return type contains a borrowed value, but the signature does not say whether it is borrowed from `a` or `b`
+help: consider introducing a named lifetime parameter
+  |
+1 | fn pick<'a>(a: &'a str, b: &'a str, first: bool) -> &'a str { if first { a } else { b } }
+  |        ++++     ++          ++                       ++
+
+error: aborting due to previous error
+
+For more information about this error, try `rustc --explain E0106`.

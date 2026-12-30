@@ -1,0 +1,12 @@
+error: lifetime may not live long enough
+ --> main.rs:1:65
+  |
+1 | fn pick<'a, 'b>(a: &'a str, b: &'b str) -> &'a str { let _ = a; b }
+  |         --  -- lifetime `'b` defined here                       ^ function was supposed to return data with lifetime `'a` but it is returning data with lifetime `'b`
+  |         |
+  |         lifetime `'a` defined here
+  |
+  = help: consider adding the following bound: `'b: 'a`
+
+error: aborting due to previous error
+

@@ -1,0 +1,10 @@
+[access] rejected linear_not_consumed: linear value `fd` must be consumed before scope exit (r1:r1.first_byte) at main.blood:6:19 (expr 15)
+ --> main.blood:6:19
+  |
+6 |     let n = try { std.sys.Fs.read_some(fd, mut chunk)? } catch { _ => return -2 }
+ at main.blood:4:14 (expr 1): `fd` bound here
+ --> main.blood:4:14
+  |
+4 |     let fd = try { std.sys.Fs.open(path, std.sys.OpenHow.Read)? } catch { _ => return -1 }
+  hint: consume `fd` on every exit path (e.g. `close(move fd)` or return it)
+error: 1 definition(s) refused

@@ -1,0 +1,7 @@
+blood trap: bounds_check in r6:r6.run at main.blood:6: index 8 out of bounds for len 8
+backtrace:
+  #0 0x55af1586a463
+  #1 0x55af1586a617
+  #2 0x7f00c66a41c9
+  #3 0x7f00c66a428a
+  #4 0x55af1586a0f4

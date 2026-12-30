@@ -1,0 +1,19 @@
+error[E0061]: this function takes 4 arguments but 3 arguments were supplied
+  --> report_app.rs:9:13
+   |
+9  |             restock(&mut c.stock, i, need);
+   |             ^^^^^^^               - an argument of type `&mut Vec<String>` is missing
+   |
+note: function defined here
+  --> /home/user/blood-lab/out/drift/rust/catalog_lib.rs:16:8
+   |
+16 | pub fn restock(stock: &mut [u64], names: &mut Vec<String>, i: usize, n: u64) {
+   |        ^^^^^^^
+help: provide the argument
+   |
+9  |             restock(&mut c.stock, /* &mut Vec<String> */, i, need);
+   |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+error: aborting due to previous error
+
+For more information about this error, try `rustc --explain E0061`.

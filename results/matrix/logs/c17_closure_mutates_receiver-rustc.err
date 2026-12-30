@@ -1,0 +1,13 @@
+error[E0502]: cannot borrow `v` as mutable because it is also borrowed as immutable
+ --> main.rs:3:38
+  |
+3 |     let out: Vec<u64> = v.iter().map(|x| { v.push(*x); x + 1 }).collect();
+  |                         -        --- ^^^   - second borrow occurs due to use of `v` in closure
+  |                         |        |   |
+  |                         |        |   mutable borrow occurs here
+  |                         |        immutable borrow later used by call
+  |                         immutable borrow occurs here
+
+error: aborting due to previous error
+
+For more information about this error, try `rustc --explain E0502`.

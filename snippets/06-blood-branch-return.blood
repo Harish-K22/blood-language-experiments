@@ -1,0 +1,16 @@
+namespace c13
+
+pub fn first_or_add(mut v: Vec<str>) -> view str {
+    if v.get_view(0) is .Some(f) { return f }
+    v.push("none")
+    v[0]
+}
+
+pub fn run() -> str {
+    let v: Vec<str> = []
+    first_or_add(mut v).to_owned()
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${run()}\n")?
+}

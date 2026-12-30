@@ -1,0 +1,29 @@
+namespace sched
+
+test "the faster replica responds first" {
+    provide { std.tasks.Tasks.Deterministic } {
+        assert hedged(40, 10)? == "replica"
+    }
+}
+
+test "the faster primary responds first" {
+    provide { std.tasks.Tasks.Deterministic } {
+        assert hedged(10, 40)? == "primary"
+    }
+}
+
+test "a slow call is cut off by the timeout" {
+    provide { std.tasks.Tasks.Deterministic } {
+        let r = try { with_timeout(std.time.millis(50)) { std.tasks.sleep(std.time.millis(500))? }; "finished" } catch {
+            std.tasks.Timeout { .. } => "timed out"
+            std.tasks.Cancelled { .. } => "cancelled"
+        }
+        assert r == "timed out"
+    }
+}
+
+test "delays never decrease (this one is expected to fail: the bug is in delay_buggy)" (seed: u64, mut t: std.Tape) {
+    let base = t.pick(1000).to_u32() + 1
+    let a = t.pick(30).to_u32() + 1
+    assert delay_buggy(base, a + 1) >= delay_buggy(base, a)
+}

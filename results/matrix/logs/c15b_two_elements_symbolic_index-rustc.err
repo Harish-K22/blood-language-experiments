@@ -1,0 +1,13 @@
+error[E0502]: cannot borrow `v` as mutable because it is also borrowed as immutable
+ --> main.rs:6:5
+  |
+5 |     let a = &v[i];
+  |              - immutable borrow occurs here
+6 |     v[j] = Row { n: 0, name: "replacement".into() };
+  |     ^ mutable borrow occurs here
+7 |     println!("{}", a.name);
+  |                    ------ immutable borrow later used here
+
+error: aborting due to previous error
+
+For more information about this error, try `rustc --explain E0502`.

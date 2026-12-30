@@ -1,0 +1,5 @@
+Package {
+    name: "r7"
+    version: "0.1.0"
+    entry: "r7.main"
+}

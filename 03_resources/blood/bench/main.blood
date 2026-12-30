@@ -1,0 +1,86 @@
+namespace bench
+
+pub fn make_table() -> Vec<u32> {
+    let t: Vec<u32> = Vec.with_capacity(256)
+    for i in 0..256u32 {
+        let c: u32 = i
+        for _k in 0..8 {
+            c = if c & 1 == 1 { 0xEDB88320 ^ (c >> 1) } else { c >> 1 }
+        }
+        t.push(c)
+    }
+    t
+}
+
+pub fn gen(n: u64) -> Vec<u8> {
+    let d: Vec<u8> = Vec.with_capacity(n)
+    let x: u64 = 0x9E3779B97F4A7C15
+    for _i in 0..n {
+        x ^= x << 13
+        x ^= x >> 7
+        x ^= x << 17
+        d.push((x >> 32).to_u8())
+    }
+    d
+}
+
+// snippet:kernels
+pub fn k_crc32(table: [u32], d: [u8]) -> u64 {
+    let c: u32 = 0xFFFFFFFF
+    for b in d {
+        c = table[((c ^ b.to_u32()) & 0xFF).to_u64()] ^ (c >> 8)
+    }
+    (c ^ 0xFFFFFFFF).to_u64()
+}
+
+pub fn k_fnv(d: [u8]) -> u64 {
+    let h: u64 = 0xcbf29ce484222325
+    for b in d {
+        h = std.u64.wrapping_mul(h ^ b.to_u64(), 0x100000001b3)
+    }
+    h
+}
+
+pub fn k_hist(d: [u8]) -> u64 {
+    let hist: Vec<u64> = Vec.filled(256, 0)
+    for b in d {
+        hist[b.to_u64()] += 1
+    }
+    let s: u64 = 0
+    for i in 0..256u64 {
+        s += hist[i] * (i + 1)
+    }
+    s
+}
+// end-snippet
+
+priv fn run_kernel(name: str, table: [u32], d: [u8]) -> u64 {
+    if name == "crc32" { k_crc32(table, d) } else if name == "fnv" { k_fnv(d) } else { k_hist(d) }
+}
+
+pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Env } {
+    try {
+        let args = std.os.args()
+        if args.len() < 3 { return 64 }
+        let name = args[0]
+        let mib = std.num.parse_u64(args[1])?
+        let reps = std.num.parse_u64(args[2])?
+        let d = gen(mib << 20)
+        let table = make_table()
+        let times: Vec<u64> = []
+        let result: u64 = 0
+        for _r in 0..reps {
+            let t0 = std.perf.now_ns()
+            result = run_kernel(name, table, d)
+            times.push(std.perf.now_ns() - t0)
+        }
+        times.sort()
+        let line = "kernel=$name mib=$mib result=$result min_ms=${times[0].to_f64() / 1000000.0} median_ms=${times[reps / 2].to_f64() / 1000000.0}\n"
+        std.sys.Stdio.write_out(line)?
+        0
+    } catch {
+        std.Malformed { .. } => 65
+        std.Overflow { .. } => 65
+        std.sys.IoError { .. } => 4
+    }
+}

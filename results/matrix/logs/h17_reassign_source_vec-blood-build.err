@@ -1,0 +1,9 @@
+[access] rejected live_view: cannot mutate or move `v` while view `w` borrows it (borrowed at expr 4) — finish using `w` first or `.clone()` it (h17:h17.run) at main.blood:6:5 (expr 8)
+ --> main.blood:6:5
+  |
+6 |     v = []
+ at main.blood:5:13 (expr 4): `w` borrows `v` here
+ --> main.blood:5:13
+  |
+5 |     let w = v[0]
+error: 1 definition(s) refused

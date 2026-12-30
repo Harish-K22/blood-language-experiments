@@ -1,0 +1,49 @@
+namespace warehouse
+
+test "parse skips blanks and trims fields" {
+    let c = parse("bolt, 4\n\nnut,12\n")?
+    assert c.names.len() == 2
+    assert c.names[0] == "bolt" && c.stock[0] == 4
+    assert c.names[1] == "nut" && c.stock[1] == 12
+}
+
+test "report raises items below the floor and logs them" {
+    let c = parse("bolt,4\nnut,12\nwasher,0\n")?
+    let lines = report(mut c, 10)
+    assert lines.len() == 3
+    assert lines[0] == "bolt:10"
+    assert lines[1] == "nut:12"
+    assert lines[2] == "washer:10"
+    assert c.audit.len() == 2
+    assert c.audit[0] == "restocked bolt"
+    assert c.audit[1] == "restocked washer"
+}
+
+test "a second report changes nothing" {
+    let c = parse("bolt,4\nnut,12\n")?
+    let first = report(mut c, 10)
+    let second = report(mut c, 10)
+    assert first == second
+    assert c.audit.len() == 1
+}
+
+test "bad rows carry their row number" {
+    let r: u64 = try { let _ = parse("a,1\nb\n")?; 0 } catch { BadRow { row } => row }
+    assert r == 2
+    let q: u64 = try { let _ = parse("a,1\nb,x\n")?; 0 } catch { BadRow { row } => row }
+    assert q == 2
+}
+
+test "the floor is reached and the audit counts exactly the low items" (seed: u64, mut t: std.Tape) {
+    let c = Catalog.empty()
+    let n = t.pick(20)
+    let low: u64 = 0
+    for i in 0..n {
+        let q = t.pick(30)
+        if q < 12 { low += 1 }
+        c.add("item$i", q)
+    }
+    let _ = report(mut c, 12)
+    assert c.audit.len() == low
+    for q in c.stock { assert q >= 12 }
+}

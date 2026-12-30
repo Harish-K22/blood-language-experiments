@@ -1,0 +1,13 @@
+error[E0502]: cannot borrow `v` as mutable because it is also borrowed as immutable
+ --> main.rs:4:5
+  |
+3 |     let w = &v[0];
+  |              - immutable borrow occurs here
+4 |     v.push("b".to_string());
+  |     ^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here
+5 |     println!("{}", w);
+  |                    - immutable borrow later used here
+
+error: aborting due to previous error
+
+For more information about this error, try `rustc --explain E0502`.

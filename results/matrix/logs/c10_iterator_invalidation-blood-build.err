@@ -1,0 +1,12 @@
+[access] rejected aliased_loop_source: cannot mutate `v` while iterating over it (borrowed at expr 7) — collect edits or iterate over a `.clone()` (c10:c10.run) at main.blood:8:9 (expr 15)
+ --> main.blood:8:9
+  |
+8 |         v.push(x)
+ at main.blood:6:5 (expr 7): borrows `v` here
+ --> main.blood:6:5
+  |
+6 |     for x in v {
+7 |         total += x
+8 |         v.push(x)
+9 |     }
+error: 1 definition(s) refused

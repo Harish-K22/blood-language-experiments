@@ -1,0 +1,4 @@
+main.c:8:10: runtime error: store to address 0x502000000018 with insufficient space for an object of type 'unsigned char'
+0x502000000018: note: pointer points here
+ 00 00 00 00  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  00 00 00 00
+              ^ 

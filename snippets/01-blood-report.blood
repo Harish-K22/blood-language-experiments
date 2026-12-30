@@ -1,0 +1,13 @@
+/// Raises every item below `floor` to `floor`, logs each restock, and renders one line per item.
+pub fn report(mut c: Catalog, floor: u64) -> Vec<str> {
+    let out: Vec<str> = []
+    for i in 0..c.names.len() {
+        let label = c.names[i]
+        if c.stock[i] < floor {
+            c.restock(i, floor - c.stock[i])
+            c.note("restocked $label")
+        }
+        out.push("$label:${c.stock[i]}")
+    }
+    out
+}

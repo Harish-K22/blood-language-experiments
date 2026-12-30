@@ -1,0 +1,94 @@
+namespace refine
+
+@derive(Copy)
+pub struct Policy { base_ms: u64 }
+
+/// `std.rand.below` takes a refined type: `std.rand.Bound = u64 where self >= 1`.
+/// Which guards does the checker accept as proof?
+pub fn j1_ge1_on_param(base: u64) -> u64 needs { std.sys.Random } fails { std.os.Errno } {
+    if base >= 1 { std.rand.below(base)? } else { 0 }
+}
+
+pub fn j2_gt0_on_param(base: u64) -> u64 needs { std.sys.Random } fails { std.os.Errno } {
+    if base > 0 { std.rand.below(base)? } else { 0 }
+}
+
+pub fn j3_early_return(base: u64) -> u64 needs { std.sys.Random } fails { std.os.Errno } {
+    if base == 0 { return 0 }
+    std.rand.below(base)?
+}
+
+pub fn j4_on_field(p: Policy) -> u64 needs { std.sys.Random } fails { std.os.Errno } {
+    if p.base_ms >= 1 { std.rand.below(p.base_ms)? } else { 0 }
+}
+
+pub fn j5_let_binding(p: Policy) -> u64 needs { std.sys.Random } fails { std.os.Errno } {
+    let base = p.base_ms
+    if base >= 1 { std.rand.below(base)? } else { 0 }
+}
+
+pub fn j6_check(p: Policy) -> u64 needs { std.sys.Random } fails { std.os.Errno } {
+    if std.rand.Bound.check(p.base_ms) is .Some(b) { std.rand.below(b)? } else { 0 }
+}
+
+pub fn j7_literal() -> u64 needs { std.sys.Random } fails { std.os.Errno } { std.rand.below(10)? }
+
+
+pub fn j8_let_if_assign(p: Policy) -> u64 needs { std.sys.Random } fails { std.os.Errno } {
+    let base = p.base_ms
+    let jitter = if base >= 1 { std.rand.below(base)? } else { 0 }
+    jitter
+}
+
+pub fn j9_inside_stateful_loop(p: Policy) -> u64 needs { std.sys.Random } fails { std.os.Errno } {
+    loop (i: u64 = 0) {
+        let base = p.base_ms
+        if i >= 2 { break i }
+        let jitter = if base >= 1 { std.rand.below(base)? } else { 0 }
+        continue(i + 1 + jitter * 0)
+    }
+}
+
+pub fn j10_inside_loop_direct(p: Policy) -> u64 needs { std.sys.Random } fails { std.os.Errno } {
+    loop (i: u64 = 0) {
+        let base = p.base_ms
+        if i >= 2 { break i }
+        if base >= 1 { let _ = std.rand.below(base)? }
+        continue(i + 1)
+    }
+}
+
+pub fn j11_param_in_loop(base: u64) -> u64 needs { std.sys.Random } fails { std.os.Errno } {
+    loop (i: u64 = 0) {
+        if i >= 2 { break i }
+        let jitter = if base >= 1 { std.rand.below(base)? } else { 0 }
+        continue(i + 1 + jitter * 0)
+    }
+}
+
+
+pub fn may_fail(n: u64) -> u64 fails { std.NotFound } { if n == 7 { fail std.NotFound {} } else { n } }
+
+/// Minimal repro: a fallible call with `?` EARLIER on the path, then a guard on a later local.
+pub fn j12_after_question_mark(p: Policy) -> u64 needs { std.sys.Random } fails { std.os.Errno, std.NotFound } {
+    let _ = may_fail(1)?
+    let base = p.base_ms
+    if base >= 1 { std.rand.below(base)? } else { 0 }
+}
+
+/// Same, but the earlier fallible call defaults instead of propagating.
+pub fn j13_after_default(p: Policy) -> u64 needs { std.sys.Random } fails { std.os.Errno } {
+    let _ = may_fail(1) ?? 0
+    let base = p.base_ms
+    if base >= 1 { std.rand.below(base)? } else { 0 }
+}
+
+/// Same guard, the fallible call comes AFTER the guarded use.
+pub fn j14_question_mark_after(p: Policy) -> u64 needs { std.sys.Random } fails { std.os.Errno, std.NotFound } {
+    let base = p.base_ms
+    let j = if base >= 1 { std.rand.below(base)? } else { 0 }
+    let _ = may_fail(1)?
+    j
+}
+
+pub fn main() {}

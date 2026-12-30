@@ -1,0 +1,4 @@
+query-v2 test scope=workspace
+warehouse.the floor is reached and the audit counts exactly the low items (depth 0, Direct) vm
+  pass cases=8
+ok listed=0 picked=5 executed=0 passed=5 failed=0 skipped=0 refused=0 cached=5

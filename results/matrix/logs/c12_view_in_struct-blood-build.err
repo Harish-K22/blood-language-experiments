@@ -1,0 +1,9 @@
+[access] rejected live_view: cannot mutate or move `s` while view `c` borrows it (borrowed at expr 5) — finish using `c` first or `.clone()` it (c12:c12.run) at main.blood:8:5 (expr 7)
+ --> main.blood:8:5
+  |
+8 |     s.push("!")
+ at main.blood:7:28 (expr 5): `c` borrows `s` here
+ --> main.blood:7:28
+  |
+7 |     let c = Cursor { text: s, pos: 0 }
+error: 1 definition(s) refused

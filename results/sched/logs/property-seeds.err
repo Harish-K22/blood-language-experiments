@@ -1,0 +1,18 @@
+query-v2 test scope=declarations
+sched.delays never decrease (this one is expected to fail: the bug is in delay_buggy) (depth 0, Direct) vm
+  fail cases=8 seed=7: assertion_failed: 0 < 2147483648
+  original: bt1_85_sched.delays never decrease (this one is expected to fail: the bug is in delay_buggy)_7_487_24
+  shrink: 192/192 probes
+  reduced: bt1_85_sched.delays never decrease (this one is expected to fail: the bug is in delay_buggy)_7_63_24
+  rerun: blood test --replay 'bt1_85_sched.delays never decrease (this one is expected to fail: the bug is in delay_buggy)_7_63_24' --engine vm
+  stack:
+  sched:sched.delays never decrease (this one is expected to fail: the bug is in delay_buggy)
+    local0 = 7
+    local1 = {14 fields}
+    local2 = 64
+    local3 = 25
+  entry.report
+    idx = 0
+    w0 = 7
+    case0 a1 = {0 fields}
+listed=0 picked=1 executed=1 passed=0 failed=1 skipped=0 refused=0

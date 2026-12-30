@@ -1,0 +1,19 @@
+namespace h14
+
+pub enum E { Full { s: str }, Empty }
+
+pub fn run() -> u64 {
+    let e: E = E.Full { s: "a-long-string-that-lives-on-the-heap-xx" }
+    let n = match e {
+        .Full { s } => {
+            e = E.Empty
+            s.len()
+        }
+        .Empty => 0
+    }
+    n
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${run()}\n")?
+}

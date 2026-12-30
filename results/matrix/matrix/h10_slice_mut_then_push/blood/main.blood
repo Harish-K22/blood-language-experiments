@@ -1,0 +1,13 @@
+namespace h10
+
+pub fn run() -> u64 {
+    let v: Vec<u64> = [1, 2, 3]
+    let s = v.slice_mut(0, 2)
+    v.push(4)
+    s[0] = 9
+    v[0]
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${run()}\n")?
+}

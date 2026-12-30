@@ -1,0 +1,10 @@
+
+running 5 tests
+test tests::a_second_report_changes_nothing ... ok
+test tests::bad_rows_carry_their_row_number ... ok
+test tests::report_raises_items_below_the_floor_and_logs_them ... ok
+test tests::parse_skips_blanks_and_trims_fields ... ok
+test tests::the_floor_is_reached_and_the_audit_counts_exactly_the_low_items ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
