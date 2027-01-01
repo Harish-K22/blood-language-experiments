@@ -1,0 +1,9 @@
+[access] rejected live_view: cannot mutate or move `c` while view `v` borrows it (borrowed at expr 1) — finish using `v` first or `.to_vec()` it (probes:probes.ctl_positive) at probes/probes.blood:11:5 (expr 5)
+  --> probes/probes.blood:11:5
+   |
+11 |     c.names.clear()
+ at probes/probes.blood:10:13 (expr 1): `v` borrows `c` here
+  --> probes/probes.blood:10:13
+   |
+10 |     let v = c.names.view_of()
+error: 1 definition(s) refused

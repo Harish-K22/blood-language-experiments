@@ -1,0 +1,21 @@
+$ ifacefp extract (before)
+before.json: 7 public functions, package fingerprint 0de580cfee238c78e2091a42d129247d4446191f744a1401a3389ba04325ff8d
+$ ifacefp extract (after)
+after.json: 7 public functions, package fingerprint 944b5d7f198ed6520847b0b56daa93122ad13484b57fba95be29dcfcce6f7a56
+$ blood map --sig 'catalog.*' before/after identical?
+  yes: byte-identical signature listings
+$ blood check (after)  -> downstream result
+[access] rejected live_view: cannot mutate or move `c` while view `label` borrows it (borrowed at expr 1) — finish using `label` first or `.clone()` it (report_app:report_app.s1_names_across_restock
+$ ifacefp diff before.json after.json
+Function: catalog.Catalog.restock
+  may change parameter `c` (fields):
+      stock
+    + names
+(exit 1)
+$ ifacefp blame ... --src app/main.blood --line 10
+app/main.blood:10: `c.restock(0, 1)` calls catalog.Catalog.restock, whose ownership contract changed:
+Function: catalog.Catalog.restock
+  may change parameter `c` (fields):
+      stock
+    + names
+(exit 1)

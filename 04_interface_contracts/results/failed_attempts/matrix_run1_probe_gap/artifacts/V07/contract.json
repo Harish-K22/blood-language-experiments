@@ -1,0 +1,222 @@
+{
+ "controls_ok": true,
+ "functions": {
+  "catalog.Catalog.add": {
+   "hash": "a9cadb42c07486eb1d2358194094ba58250614753236a1595f1bbe1b43ed9572",
+   "name": "catalog.Catalog.add",
+   "ownership": {
+    "may_change": {},
+    "result_borrows": []
+   },
+   "signature": {
+    "fails": [],
+    "from": null,
+    "needs": [],
+    "params": [
+     {
+      "mode": "mut",
+      "name": "c",
+      "type": "Catalog"
+     },
+     {
+      "mode": "move",
+      "name": "name",
+      "type": "str"
+     },
+     {
+      "mode": "",
+      "name": "qty",
+      "type": "u64"
+     }
+    ],
+    "ret": null
+   },
+   "signature_only_hash": "35852f70b04ec425da47f0a268ccb08f911ba853ced46db40abec2025ee696bf"
+  },
+  "catalog.Catalog.count": {
+   "hash": "cc0b971ab3d803e1c05981aef2c81383e942fd358a71fcb498c4357bc6efb004",
+   "name": "catalog.Catalog.count",
+   "ownership": {
+    "may_change": {},
+    "result_borrows": []
+   },
+   "signature": {
+    "fails": [],
+    "from": null,
+    "needs": [],
+    "params": [
+     {
+      "mode": "",
+      "name": "c",
+      "type": "Catalog"
+     }
+    ],
+    "ret": "u64"
+   },
+   "signature_only_hash": "65a6a7aba137b392db05c650e7b982c4d2ef9afcd9eec34885b016efb32457c2"
+  },
+  "catalog.Catalog.empty": {
+   "hash": "76212ab31be1d98558c7fc6c8994084d72c1e048e145e38449f567579191e472",
+   "name": "catalog.Catalog.empty",
+   "ownership": {
+    "may_change": {},
+    "result_borrows": []
+   },
+   "signature": {
+    "fails": [],
+    "from": null,
+    "needs": [],
+    "params": [],
+    "ret": "Catalog"
+   },
+   "signature_only_hash": "71f21b23186c817ac95293e3db4a354dff6f0d57f9e53923ba51a0da8e1b6719"
+  },
+  "catalog.Catalog.label": {
+   "hash": "e5e45535f574919d542c34cbf37a80ca790be877968df9f68907db9d08b1851a",
+   "name": "catalog.Catalog.label",
+   "ownership": {
+    "may_change": {},
+    "result_borrows": [
+     "c"
+    ]
+   },
+   "signature": {
+    "fails": [],
+    "from": null,
+    "needs": [],
+    "params": [
+     {
+      "mode": "",
+      "name": "c",
+      "type": "Catalog"
+     },
+     {
+      "mode": "",
+      "name": "i",
+      "type": "u64"
+     }
+    ],
+    "ret": "view str"
+   },
+   "signature_only_hash": "c2fae5571b7581c2fbe9c7275f6038b64a88886526ad923bb6d9310b0cfad7de"
+  },
+  "catalog.Catalog.note": {
+   "hash": "7b3780786db1b898f48325ede8fbf01c184404342d9aa5e7d5bf1d906349fd84",
+   "name": "catalog.Catalog.note",
+   "ownership": {
+    "may_change": {},
+    "result_borrows": []
+   },
+   "signature": {
+    "fails": [],
+    "from": null,
+    "needs": [],
+    "params": [
+     {
+      "mode": "mut",
+      "name": "c",
+      "type": "Catalog"
+     },
+     {
+      "mode": "move",
+      "name": "msg",
+      "type": "str"
+     }
+    ],
+    "ret": null
+   },
+   "signature_only_hash": "797693eb9c09fbf5d2b3ab99f675351d2e1e810087ffe1d4fe69dfa39d43f918"
+  },
+  "catalog.Catalog.restock": {
+   "hash": "65238c653e46ed7316a7376de4fa1776f6ffce216b5774acf06abaccb4a70ad1",
+   "name": "catalog.Catalog.restock",
+   "ownership": {
+    "may_change": {},
+    "result_borrows": []
+   },
+   "signature": {
+    "fails": [],
+    "from": null,
+    "needs": [],
+    "params": [
+     {
+      "mode": "mut",
+      "name": "c",
+      "type": "Catalog"
+     },
+     {
+      "mode": "",
+      "name": "i",
+      "type": "u64"
+     },
+     {
+      "mode": "",
+      "name": "n",
+      "type": "u64"
+     }
+    ],
+    "ret": null
+   },
+   "signature_only_hash": "7ac7dae175cee874ee0d8a2ae4819d09004566d0602303ba7eac86476be037a6"
+  },
+  "catalog.pick": {
+   "hash": "681aaeff8301286f6b7cc778467f7ed914468e36861c51fdf5aa9aeca9814891",
+   "name": "catalog.pick",
+   "ownership": {
+    "may_change": {},
+    "result_borrows": [
+     "a",
+     "b"
+    ]
+   },
+   "signature": {
+    "fails": [],
+    "from": null,
+    "needs": [],
+    "params": [
+     {
+      "mode": "",
+      "name": "a",
+      "type": "str"
+     },
+     {
+      "mode": "",
+      "name": "b",
+      "type": "str"
+     },
+     {
+      "mode": "",
+      "name": "first",
+      "type": "bool"
+     }
+    ],
+    "ret": "view str"
+   },
+   "signature_only_hash": "73d64c308c46fbfa7a593d38b6568b5d92cf42022cc90d30e99ad707fc27411e"
+  }
+ },
+ "lib_compiles": true,
+ "package_fingerprint": "887059dba80ee5cc38c2067bad7f554394e339279aa2d0f53281e19c20d225cb",
+ "probe_count": 6,
+ "probe_invalid": {},
+ "probe_refusals": {
+  "o_catalog_Catalog_label_c": "live_view",
+  "o_catalog_pick_a": "live_view",
+  "o_catalog_pick_b": "live_view"
+ },
+ "schema": "blood-iface-contract/1",
+ "signature_only_fingerprint": "46c1a579adf669b5773f5f58cd8fe127486db53cdd28df913e725330dfc47b77",
+ "source_of_ownership_facts": "blood check verdicts on generated probe functions (compiler-as-oracle)",
+ "unsupported": [
+  {
+   "function": "catalog.Catalog.add",
+   "param": "c",
+   "why": "a parameter type the probe generator cannot synthesize"
+  },
+  {
+   "function": "catalog.Catalog.note",
+   "param": "c",
+   "why": "a parameter type the probe generator cannot synthesize"
+  }
+ ]
+}

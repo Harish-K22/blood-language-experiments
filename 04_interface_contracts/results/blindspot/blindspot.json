@@ -1,0 +1,46 @@
+{
+ "facts": {
+  "blood": "blood 0.0.28 (#de7e0ab5, store vintage #b6a0044a)",
+  "rustc": "rustc 1.75.0 (82e1608df 2023-12-21) (built from a source tarball)",
+  "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0",
+  "clang": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+  "python": "Python 3.12.3",
+  "loadavg_start": 2.994140625,
+  "cpus": 16,
+  "cpu": "AMD Ryzen 7 5800H with Radeon Graphics",
+  "kernel": "5.15.167.4-microsoft-standard-WSL2",
+  "loadavg_end": 2.75390625
+ },
+ "rows": [
+  {
+   "id": "B0",
+   "description": "baseline",
+   "lib_compiles": true,
+   "downstream_refused": "",
+   "fingerprint": "3ec666ba3ef29964",
+   "fingerprint_changed": false,
+   "touch_may_change": "{}",
+   "touch_unsupported": "['{\"field\":\"tags\",\"param\":\"c\",\"why\":\"column type Map<str, str> not probed\"}']"
+  },
+  {
+   "id": "BA",
+   "description": "touch writes the Vec column `names` (supported)",
+   "lib_compiles": true,
+   "downstream_refused": "b2_names_across_touch",
+   "fingerprint": "24df85b722ed848b",
+   "fingerprint_changed": true,
+   "touch_may_change": "{'c': ['names']}",
+   "touch_unsupported": "['{\"field\":\"tags\",\"param\":\"c\",\"why\":\"column type Map<str, str> not probed\"}']"
+  },
+  {
+   "id": "BB",
+   "description": "touch writes the Map column `tags` (unsupported by the probes)",
+   "lib_compiles": true,
+   "downstream_refused": "b1_tag_across_touch",
+   "fingerprint": "3ec666ba3ef29964",
+   "fingerprint_changed": false,
+   "touch_may_change": "{}",
+   "touch_unsupported": "['{\"field\":\"tags\",\"param\":\"c\",\"why\":\"column type Map<str, str> not probed\"}']"
+  }
+ ]
+}

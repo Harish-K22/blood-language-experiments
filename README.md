@@ -16,6 +16,10 @@ Nothing here measures AI coding agents. The repository makes no claim that Blood
 
 Intentionally rejected programs are part of the design: matrix programs labelled *unsafe* and the hazard programs are expected to be refused or to trap. Rows where the result differs from expectation (false positives, accepted-but-flaky mutants) are reported as findings, not hidden. The final recorded run had no unexpected build or test failures; mistakes made while developing the experiments are listed in `OBSERVATIONS.md`.
 
+## Follow-up: ownership-aware interface contracts (`04_interface_contracts/`)
+
+A reader asked whether the inferred ownership footprint should be part of a package's interface artifact, since the contract-drift result above shows a body-only edit breaking a downstream package while the printed signatures stay identical. [`04_interface_contracts/`](04_interface_contracts/) investigates this: what Blood 0.0.28 already computes (source-level reading), a proof-of-concept extractor that hashes a function's signature plus ownership behaviour probed through the compiler's own `blood check` verdicts, a 21-state test matrix, and a fail-closed CLI. In that matrix (one library, one application) the proposed fingerprint detected 9 of 9 downstream breaks, against 2 of 9 for a textual signature digest, with 3 false positives; a separate fixture contains a missed break (a `Map` column), and narrowing a returned view is invisible. Start with [`04_interface_contracts/README.md`](04_interface_contracts/README.md) and [`COMMENT_FINDINGS.md`](04_interface_contracts/COMMENT_FINDINGS.md). The experiments above and their recorded results are unchanged; this directory has its own `SHA256SUMS.txt`.
+
 ## Key recorded findings
 
 All numbers are read from `results/` (full tables in `RESULTS.md`).
@@ -68,6 +72,7 @@ Blood's binary was 256 KB (stripped C: about 14 KB) and its build took about 1 s
 01_ownership/   cases.py cases2.py (matrix)  app/{blood,rust}  drift/{blood,rust}  extras/  run_*.py
 02_effects/     blood/  python/  sched/  run_*.py
 03_resources/   hazards.py  c/  blood/{verify,bench}  interop/  run_*.py
+04_interface_contracts/   follow-up study with its own README, src/, tests/, fixtures/, results/, SHA256SUMS.txt
 tools/          harness, run_part.sh, run_all.sh, make_report.py, make_snippets.py, compare_runs.py, package.py
 results/        csv + json + one log (.cmd/.out/.err) per command, per experiment
 snippets/       25 article snippets cut verbatim from tested sources (INDEX.md maps each to source and evidence)
@@ -129,4 +134,4 @@ Complete suite (about 15 minutes): `bash tools/run_all.sh`. Compare a new run wi
 
 ## License
 
-No license has been assigned yet (see `docs/PUBLICATION.md`). Blood itself is MIT-licensed by its authors and is not redistributed here.
+No license has been assigned yet (see `docs/PUBLICATION.md`). Blood itself is MIT-licensed by its authors and is not redistributed here, with one exception: `04_interface_contracts/results/newer_version_check/` holds unmodified copies of five Blood v0.0.30 source files and two release-note texts as evidence, with the MIT license text alongside (`LICENSE.blood-MIT.txt`, copyright (c) 2026 Anomaly).

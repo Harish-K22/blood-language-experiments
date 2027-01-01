@@ -1,0 +1,8 @@
+Comparison of results recorded before the review fixes (old) with a full rerun of the fixed code (new).
+29 contracts: package fingerprint and every per-function hash identical in 29, differ in 0; all new contracts complete
+CSV DIFF stability.csv 9 9 [(0, 'contract_json_sha256'), (1, 'contract_json_sha256'), (2, 'contract_json_sha256'), (3, 'contract_json_sha256'), (4, 'contract_json_sha256')]
+5 csv files compared (timing/path columns ignored): 4 identical, 1 with differences
+
+Note: stability.csv differs only in the contract_json_sha256 column. The serialized contract files now also contain the keys
+`complete` and `problems` (added by the review fix), so the file bytes differ; package fingerprints and per-function
+hashes (the quantities that are compared) are identical in all 29 contracts.

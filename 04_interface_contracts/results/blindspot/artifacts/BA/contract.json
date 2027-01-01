@@ -1,0 +1,70 @@
+{
+ "complete": true,
+ "controls_ok": true,
+ "functions": {
+  "catalog.Catalog.empty": {
+   "hash": "76212ab31be1d98558c7fc6c8994084d72c1e048e145e38449f567579191e472",
+   "name": "catalog.Catalog.empty",
+   "ownership": {
+    "may_change": {},
+    "result_borrows": []
+   },
+   "signature": {
+    "fails": [],
+    "from": null,
+    "needs": [],
+    "params": [],
+    "ret": "Catalog"
+   },
+   "signature_only_hash": "71f21b23186c817ac95293e3db4a354dff6f0d57f9e53923ba51a0da8e1b6719"
+  },
+  "catalog.Catalog.touch": {
+   "hash": "7c58b5b1bbbb6900969a5544e863db3661186ebec6dc54236f534b913748a9c3",
+   "name": "catalog.Catalog.touch",
+   "ownership": {
+    "may_change": {
+     "c": [
+      "names"
+     ]
+    },
+    "result_borrows": [],
+    "unsupported": [
+     "{\"field\":\"tags\",\"param\":\"c\",\"why\":\"column type Map<str, str> not probed\"}"
+    ]
+   },
+   "signature": {
+    "fails": [],
+    "from": null,
+    "needs": [],
+    "params": [
+     {
+      "mode": "mut",
+      "name": "c",
+      "type": "Catalog"
+     }
+    ],
+    "ret": null
+   },
+   "signature_only_hash": "2a92beed291addb977f325c0482c6c77e6f79023031dadcef652ee6a7e3f3ebc"
+  }
+ },
+ "lib_compiles": true,
+ "package_fingerprint": "24df85b722ed848bfd34c9f1bf5194a01fb6759d8b1aea055a97aa0d16b42186",
+ "probe_count": 1,
+ "probe_invalid": {},
+ "probe_refusals": {
+  "w_catalog_Catalog_touch_c_names": "live_view"
+ },
+ "problems": [],
+ "schema": "blood-iface-contract/1",
+ "signature_only_fingerprint": "2b50165427a3c6120f839099accd2e12a0310a6e8f63f57b086c64cb8611f773",
+ "source_of_ownership_facts": "blood check verdicts on generated probe functions (compiler-as-oracle)",
+ "unsupported": [
+  {
+   "field": "tags",
+   "function": "catalog.Catalog.touch",
+   "param": "c",
+   "why": "column type Map<str, str> not probed"
+  }
+ ]
+}

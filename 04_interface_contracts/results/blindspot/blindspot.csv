@@ -1,0 +1,4 @@
+id,description,lib_compiles,downstream_refused,fingerprint,fingerprint_changed,touch_may_change,touch_unsupported
+B0,baseline,True,,3ec666ba3ef29964,False,{},"['{""field"":""tags"",""param"":""c"",""why"":""column type Map<str, str> not probed""}']"
+BA,touch writes the Vec column `names` (supported),True,b2_names_across_touch,24df85b722ed848b,True,{'c': ['names']},"['{""field"":""tags"",""param"":""c"",""why"":""column type Map<str, str> not probed""}']"
+BB,touch writes the Map column `tags` (unsupported by the probes),True,b1_tag_across_touch,3ec666ba3ef29964,False,{},"['{""field"":""tags"",""param"":""c"",""why"":""column type Map<str, str> not probed""}']"

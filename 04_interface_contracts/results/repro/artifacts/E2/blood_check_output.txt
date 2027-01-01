@@ -1,0 +1,33 @@
+[access] rejected live_view: cannot mutate or move `c` while view `v` borrows it (borrowed at expr 1) — finish using `v` first or `.to_vec()` it (probes:probes.w_catalog_Catalog_add_c_names) at probes/probes.blood:5:5 (expr 5)
+ --> probes/probes.blood:5:5
+  |
+5 |     catalog.Catalog.add(mut c, "x", 0)
+ at probes/probes.blood:4:13 (expr 1): `v` borrows `c` here
+ --> probes/probes.blood:4:13
+  |
+4 |     let v = c.names.view_of()
+[access] rejected live_view: cannot mutate or move `c` while view `v` borrows it (borrowed at expr 1) — finish using `v` first or `.to_vec()` it (probes:probes.w_catalog_Catalog_add_c_stock) at probes/probes.blood:11:5 (expr 5)
+  --> probes/probes.blood:11:5
+   |
+11 |     catalog.Catalog.add(mut c, "x", 0)
+ at probes/probes.blood:10:13 (expr 1): `v` borrows `c` here
+  --> probes/probes.blood:10:13
+   |
+10 |     let v = c.stock.view_of()
+[access] rejected live_view: cannot mutate or move `c` while view `v` borrows it (borrowed at expr 1) — finish using `v` first or `.to_vec()` it (probes:probes.w_catalog_Catalog_restock_c_stock) at probes/probes.blood:29:5 (expr 5)
+  --> probes/probes.blood:29:5
+   |
+29 |     catalog.Catalog.restock(mut c, 0, 0)
+ at probes/probes.blood:28:13 (expr 1): `v` borrows `c` here
+  --> probes/probes.blood:28:13
+   |
+28 |     let v = c.stock.view_of()
+[access] rejected live_view: cannot mutate or move `c` while view `v` borrows it (borrowed at expr 1) — finish using `v` first or `.to_vec()` it (probes:probes.ctl_positive) at probes/probes.blood:41:5 (expr 5)
+  --> probes/probes.blood:41:5
+   |
+41 |     c.names.clear()
+ at probes/probes.blood:40:13 (expr 1): `v` borrows `c` here
+  --> probes/probes.blood:40:13
+   |
+40 |     let v = c.names.view_of()
+error: 4 definition(s) refused

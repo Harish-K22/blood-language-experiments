@@ -1,0 +1,20 @@
+namespace catalog
+
+pub struct Catalog {
+    pub names: Vec<str>
+    pub stock: Vec<u64>
+    pub audit: Vec<str>
+}
+
+pub fn Catalog.empty() -> Catalog { Catalog { names: [], stock: [], audit: [] } }
+
+pub fn Catalog.add(mut c: Catalog, move name: str, qty: u64) {
+    c.names.push(name)
+    c.stock.push(qty)
+}
+
+/// Raises item `i` by `n`.
+pub fn Catalog.restock(mut c: Catalog, i: u64, n: u64) {
+    let m = n
+    c.stock[i] += m
+}

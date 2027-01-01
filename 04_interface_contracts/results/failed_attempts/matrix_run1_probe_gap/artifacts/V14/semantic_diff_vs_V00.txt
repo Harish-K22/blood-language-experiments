@@ -1,0 +1,2 @@
+Function: catalog.Catalog.total
+  + public function added

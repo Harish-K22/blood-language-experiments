@@ -1,0 +1,136 @@
+checkout: v0.0.28 c3b7430d145ebedb7248e0b92a86780d14c8c211
+directories searched: compiler docs std pkg apps skills
+  compiler    2428 .blood files,    4 .md files
+  docs          31 .blood files,   24 .md files
+  std          681 .blood files,    3 .md files
+  pkg         2661 .blood files,  132 .md files
+  apps         606 .blood files,   47 .md files
+  skills        16 .blood files,    5 .md files
+
+## S1: words that would name an interface / summary artifact or digest (case-insensitive), non-test sources and docs
+compiler/codec/codec.blood:27:    iface_stem: blood.Hash
+compiler/codec/codec.blood:68:    priv iface_h: std.hash.Blake3 = std.hash.Blake3.derive_key_from_cv(IFACE_STEM_CV)
+compiler/codec/codec.blood:71:/// Create an empty [[CodecScratch]] with pre-keyed `STEM_DOMAIN` and `IFACE_STEM_DOMAIN` hashers.
+compiler/codec/codec.blood:182:/// `u16le` slot indices against pre-populated `slots` and deriving `stem` and `iface_stem` from
+compiler/codec/codec.blood:371:        d.iface_stem = if const_iface is Option.Some { value } { value }
+compiler/codec/codec.blood:385:    d.iface_stem = if const_iface is Option.Some { value } { value }
+compiler/codec/codec.blood:397:    let iface_h = std.hash.Blake3.derive_key_from_cv(IFACE_STEM_CV)
+compiler/codec/codec.blood:434:        let iface_stem = def.iface_stem
+compiler/codec/codec.blood:436:        return SealedDecode { slots: move slots, stem, iface_stem, uses: move uses, projected: move projected }
+compiler/codec/codec.blood:478:    let iface_stem = d.iface_stem
+compiler/codec/codec.blood:488:    SealedDecode { slots: move slots, stem, iface_stem, uses: move uses, projected }
+compiler/codec/codec.blood:498:    } else if domain == IFACE_STEM_DOMAIN {
+compiler/codec/codec.blood:499:        let h = std.hash.Blake3.derive_key_from_cv(IFACE_STEM_CV)
+compiler/codec/codec.blood:537:/// were resolved; distinct from the other trailers. `DefTag.Test`'s `iface_stem` covers written
+compiler/codec/codec.blood:787:/// The domain of a definition's `iface_stem`, the interface-only projection of the same bytes.
+compiler/codec/codec.blood:788:pub const IFACE_STEM_DOMAIN: str = "blood.iface-stem.v1"
+compiler/codec/codec.blood:791:priv const IFACE_STEM_CV: [u32; 8] = std.hash.derive_key_cv_short(IFACE_STEM_DOMAIN)
+compiler/codec/frame.blood:5:    blood.Def { stem: zero, iface_stem: zero, slots: [], refs: [], types: [], exprs: [], pats: [], group: Option.None, kind: blood.DefKind.Un
+compiler/codec/frame.blood:28:/// `iface_stem` and no compact projected `SlotSite` offset below `ORIGIN_END`.
+compiler/codec/frame.blood:35:/// `canon[1..ORIGIN_END]`, leaves `stem` and `iface_stem` unchanged for `Const` (whose stems
+compiler/codec/frame.blood:41:    mut iface_stem: blood.Hash,
+compiler/codec/frame.blood:58:        iface_stem = decode_stem(IFACE_STEM_DOMAIN, canon)
+compiler/codec/group.blood:30:        d.iface_stem = if kind is DefTag.Fn { decode_stem(IFACE_STEM_DOMAIN, iface) } else { blood.digest(IFACE_STEM_DOMAIN, body[0..r.at]) 
+compiler/codec/group.blood:118:        d.iface_stem = decode_stem(IFACE_STEM_DOMAIN, if kind is DefTag.Fn { iface } else { stem })
+compiler/def.blood:635:    iface_stem: Hash
+compiler/drive/lint/graph.blood:503:        stem: blood.zero_hash(), iface_stem: blood.zero_hash(),
+compiler/drive/qv2/import.blood:1379:    let rewritten = blood.codec.rewrite_projected_origin(mut form.canon, mut form.stem, mut form.iface_stem, origin)
+compiler/drive_core/identity/stage_identity.blood:140:    "${blood.ingest.RECORD_KEY_DOMAIN}|${blood.ingest.LINEAGE_DOMAIN}|${blood.ingest.PRIVATE_KEY_DOMAIN}|b2.store.sl
+compiler/ingest/frozen_bind/unit_bind.blood:173:    SlotForm { stem: blood.zero_hash(), iface_stem: blood.zero_hash(), canon: [], uses: [], slots: [] }
+compiler/ingest/slot_codec.blood:158:    // Header (5) + `stem` and `iface_stem` (<= 40 each) + 6 vector lengths (<= 10 each).
+compiler/ingest/slot_codec.blood:373:/// directly (deriving `stem` and `iface_stem` from `sf.canon` rather than trusting the stored
+compiler/ingest/slot_form.blood:102:    let (codec_slots, stem, iface_stem, slot_uses, canon) = {
+compiler/ingest/slot_form.blood:114:        let blood.codec.SealedDecode { slots, stem, iface_stem, uses, projected } = try {
+compiler/ingest/slot_form.blood:147:        (move slots, stem, iface_stem, move uses, move compact)
+compiler/ingest/slot_form.blood:218:        stem, iface_stem, canon, uses, slots: flags,
+compiler/ingest/slot_form.blood:249:    iface_stem: blood.Hash
+apps/bdu/summary.blood:350:/// Path-deterministic tie-breaker for merged summary files: breaks equal `(size, leaf)` ties by
+(matches above: 37)
+
+## S2: build outputs the CLI offers (--emit)
+96:    VerbSpec { kind: .Build, verb: "build", args_help: "[ENTRY] [-o OUT] [--dev | --release] [--emit exe|dylib|cdylib|staticlib|ir | --export-rt] [--opt 0|1|2|3|s|z] [--lto off|thin|full] [--pgo off|generate[=DIR]|use=PATH] [--
+159:    Build { entry: str, out: str, target: str = "", dev: bool = false, symbols: bool = false, strip_blame: bool = false, no_fallback: bool = false, kind: blood.drive_core.LinkKind = blood.drive_core.LinkKind.Executable, state_
+185:priv const CLI_BUILD_EMIT_IR_NEEDS_OUT: str = "--emit-ir writes an IR directory and requires -o DIR"
+627:                    let emit_val_ir = false
+628:                    if split.values.lookup("--emit") is Option.Some(emit_kind) {
+
+## S3: non-test files that name FactsSig or the ControlFlowLoan facet (where the summary is produced, stored or read)
+compiler/cfg/cfg.blood
+compiler/check/check.blood
+compiler/check/provide.blood
+compiler/check/provide/plan.blood
+compiler/check/provide/reach.blood
+compiler/check/sig/node/layer.blood
+compiler/drive/test_run/graph.blood
+compiler/ir/diag.blood
+compiler/ir/facts.blood
+compiler/ir/intrinsics.blood
+compiler/lint/perf_rules.blood
+compiler/lint/rules/redundant_wrap.blood
+compiler/own/check/calls.blood
+compiler/own/check/closures.blood
+compiler/own/crossing.blood
+compiler/own/crossing/worker.blood
+compiler/own/flow.blood
+compiler/own/flow/loans.blood
+compiler/own/flow/tasks.blood
+compiler/own/plan.blood
+compiler/own/sig.blood
+compiler/own/sig/bodiless.blood
+compiler/own/sig/ceiling.blood
+compiler/own/sig/closure.blood
+compiler/own/sig/evidence.blood
+compiler/own/sig/join.blood
+compiler/own/sig/oracle.blood
+compiler/own/sig/provider_cycle.blood
+compiler/own/sig/reach.blood
+compiler/own/sig/scc.blood
+compiler/own/sig/summary.blood
+compiler/own/sig/trait_ops.blood
+compiler/own/types.blood
+compiler/own/types/domains.blood
+compiler/own/types/materialize.blood
+compiler/query/cache/std_proofs.blood
+compiler/query/close/test_schema.blood
+compiler/query/dag_wave.blood
+compiler/query/log.blood
+compiler/query/reach/walk.blood
+compiler/query/recorder.blood
+compiler/query/scc.blood
+compiler/query/schema.blood
+compiler/query/stage/body.blood
+compiler/query/stage/body/provides.blood
+compiler/query/stage/body/wire.blood
+compiler/query/stage/entry_needs.blood
+compiler/query/stage_inst.blood
+compiler/query/wave.blood
+compiler/query/wave/selection_cutoff.blood
+pkg/core/cache.blood
+pkg/core/identity.blood
+pkg/core/query.blood
+std/uuid.blood
+
+## S4: does any driver/CLI file render FactsSig, its hash or the ControlFlowLoan facet?
+files under compiler/drive and compiler/drive_core naming them: 1
+compiler/drive/test_run/graph.blood:694:    else if key.facet is .BakedValue | .ControlFlowLoan { .Some((dep, .TransitiveDef)) }
+
+## S5: package metadata type
+compiler/ir/trust.blood:68:pub struct PkgMeta {
+compiler/ir/trust.blood-69-    id: PackageId
+compiler/ir/trust.blood-70-    trust: PackageTrust
+compiler/ir/trust.blood-71-    allow_ffi: bool
+compiler/ir/trust.blood-72-    is_root: bool = false
+compiler/ir/trust.blood-73-    is_external: bool = false
+compiler/ir/trust.blood-74-    caps: u32 = 0u32
+compiler/ir/trust.blood-75-    test_caps: u32 = 0u32
+compiler/ir/trust.blood-76-    root: str
+
+## S6: the declaration-level interface digest (iface_stem): definition, computation, and every non-test consumer outside the codec/ingest layer
+635:    iface_stem: Hash
+71:/// Create an empty [[CodecScratch]] with pre-keyed `STEM_DOMAIN` and `IFACE_STEM_DOMAIN` hashers.
+498:    } else if domain == IFACE_STEM_DOMAIN {
+788:pub const IFACE_STEM_DOMAIN: str = "blood.iface-stem.v1"
+compiler/def.blood:635:    iface_stem: Hash
+compiler/drive/lint/graph.blood:503:        stem: blood.zero_hash(), iface_stem: blood.zero_hash(),
+compiler/drive/qv2/import.blood:1379:    let rewritten = blood.codec.rewrite_projected_origin(mut form.canon, mut form.stem, mut form.iface_stem, origin)
+files naming iface_stem (non-test): 9; of those under compiler/drive that PRINT or RENDER it: 0

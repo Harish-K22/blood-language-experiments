@@ -1,0 +1,10 @@
+--- catalog.blood (E0)
++++ catalog.blood (E2)
+@@ -15,5 +15,6 @@
+ 
+ /// Raises item `i` by `n`.
+ pub fn Catalog.restock(mut c: Catalog, i: u64, n: u64) {
+-    c.stock[i] += n
++    let m = n
++    c.stock[i] += m
+ }

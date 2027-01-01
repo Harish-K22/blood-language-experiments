@@ -1,0 +1,33 @@
+[access] rejected live_view: cannot mutate or move `c` while view `r` borrows it (borrowed at expr 1) — finish using `r` first or `.clone()` it (probes:probes.o_catalog_Catalog_label_c) at probes/probes.blood:5:5 (expr 5)
+ --> probes/probes.blood:5:5
+  |
+5 |     c.names.clear()
+ at probes/probes.blood:4:13 (expr 1): `r` borrows `c` here
+ --> probes/probes.blood:4:13
+  |
+4 |     let r = catalog.Catalog.label(c, 0)
+[access] rejected live_view: cannot mutate or move `a` while view `r` borrows it (borrowed at expr 1) — finish using `r` first or `.clone()` it (probes:probes.o_catalog_pick_a) at probes/probes.blood:29:5 (expr 6)
+  --> probes/probes.blood:29:5
+   |
+29 |     a.push("!")
+ at probes/probes.blood:28:13 (expr 1): `r` borrows `a` here
+  --> probes/probes.blood:28:13
+   |
+28 |     let r = catalog.pick(a, b, true)
+[access] rejected live_view: cannot mutate or move `b` while view `r` borrows it (borrowed at expr 1) — finish using `r` first or `.clone()` it (probes:probes.o_catalog_pick_b) at probes/probes.blood:35:5 (expr 6)
+  --> probes/probes.blood:35:5
+   |
+35 |     b.push("!")
+ at probes/probes.blood:34:13 (expr 1): `r` borrows `b` here
+  --> probes/probes.blood:34:13
+   |
+34 |     let r = catalog.pick(a, b, true)
+[access] rejected live_view: cannot mutate or move `c` while view `v` borrows it (borrowed at expr 1) — finish using `v` first or `.to_vec()` it (probes:probes.ctl_positive) at probes/probes.blood:41:5 (expr 5)
+  --> probes/probes.blood:41:5
+   |
+41 |     c.names.clear()
+ at probes/probes.blood:40:13 (expr 1): `v` borrows `c` here
+  --> probes/probes.blood:40:13
+   |
+40 |     let v = c.names.view_of()
+error: 4 definition(s) refused

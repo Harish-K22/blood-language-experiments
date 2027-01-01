@@ -1,0 +1,13 @@
+namespace catalog
+
+pub struct Catalog {
+    pub names: Vec<str>
+    pub tags: Map<str, str>
+}
+
+pub fn Catalog.empty() -> Catalog { Catalog { names: [], tags: Map.new() } }
+
+/// Touches nothing in the baseline.
+pub fn Catalog.touch(mut c: Catalog) {
+    c.tags.insert("a", "x")
+}

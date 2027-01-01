@@ -1,0 +1,61 @@
+[check] rejected type_mismatch: expected `u64`, found `str` (catalog.Catalog.restock) at lib/catalog.blood:19:5 (expr 5)
+  --> lib/catalog.blood:19:5
+   |
+19 |     c.stock[i] += "not a number"
+[access] rejected live_view: cannot mutate or move `c` while view `v` borrows it (borrowed at expr 1) — finish using `v` first or `.to_vec()` it (probes:probes.w_catalog_Catalog_add_c_names) at probes/probes.blood:5:5 (expr 5)
+ --> probes/probes.blood:5:5
+  |
+5 |     catalog.Catalog.add(mut c, "x", 0)
+ at probes/probes.blood:4:13 (expr 1): `v` borrows `c` here
+ --> probes/probes.blood:4:13
+  |
+4 |     let v = c.names.view_of()
+[access] rejected live_view: cannot mutate or move `c` while view `v` borrows it (borrowed at expr 1) — finish using `v` first or `.to_vec()` it (probes:probes.w_catalog_Catalog_add_c_stock) at probes/probes.blood:11:5 (expr 5)
+  --> probes/probes.blood:11:5
+   |
+11 |     catalog.Catalog.add(mut c, "x", 0)
+ at probes/probes.blood:10:13 (expr 1): `v` borrows `c` here
+  --> probes/probes.blood:10:13
+   |
+10 |     let v = c.stock.view_of()
+[access] rejected live_view: cannot mutate or move `c` while view `r` borrows it (borrowed at expr 1) — finish using `r` first or `.clone()` it (probes:probes.o_catalog_Catalog_label_c) at probes/probes.blood:23:5 (expr 5)
+  --> probes/probes.blood:23:5
+   |
+23 |     c.names.clear()
+ at probes/probes.blood:22:13 (expr 1): `r` borrows `c` here
+  --> probes/probes.blood:22:13
+   |
+22 |     let r = catalog.Catalog.label(c, 0)
+[access] rejected live_view: cannot mutate or move `c` while view `v` borrows it (borrowed at expr 1) — finish using `v` first or `.to_vec()` it (probes:probes.w_catalog_Catalog_note_c_audit) at probes/probes.blood:41:5 (expr 5)
+  --> probes/probes.blood:41:5
+   |
+41 |     catalog.Catalog.note(mut c, "x")
+ at probes/probes.blood:40:13 (expr 1): `v` borrows `c` here
+  --> probes/probes.blood:40:13
+   |
+40 |     let v = c.audit.view_of()
+[access] rejected live_view: cannot mutate or move `a` while view `r` borrows it (borrowed at expr 1) — finish using `r` first or `.clone()` it (probes:probes.o_catalog_pick_a) at probes/probes.blood:65:5 (expr 6)
+  --> probes/probes.blood:65:5
+   |
+65 |     a.push("!")
+ at probes/probes.blood:64:13 (expr 1): `r` borrows `a` here
+  --> probes/probes.blood:64:13
+   |
+64 |     let r = catalog.pick(a, b, true)
+[access] rejected live_view: cannot mutate or move `b` while view `r` borrows it (borrowed at expr 1) — finish using `r` first or `.clone()` it (probes:probes.o_catalog_pick_b) at probes/probes.blood:71:5 (expr 6)
+  --> probes/probes.blood:71:5
+   |
+71 |     b.push("!")
+ at probes/probes.blood:70:13 (expr 1): `r` borrows `b` here
+  --> probes/probes.blood:70:13
+   |
+70 |     let r = catalog.pick(a, b, true)
+[access] rejected live_view: cannot mutate or move `c` while view `v` borrows it (borrowed at expr 1) — finish using `v` first or `.to_vec()` it (probes:probes.ctl_positive) at probes/probes.blood:77:5 (expr 5)
+  --> probes/probes.blood:77:5
+   |
+77 |     c.names.clear()
+ at probes/probes.blood:76:13 (expr 1): `v` borrows `c` here
+  --> probes/probes.blood:76:13
+   |
+76 |     let v = c.names.view_of()
+error: 8 definition(s) refused

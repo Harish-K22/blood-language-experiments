@@ -1,0 +1,6 @@
+Package {
+    name: "report_app"
+    version: "0.1.0"
+    entry: "report_app.main"
+    deps: [Dep { name: "catalog_lib" }]
+}

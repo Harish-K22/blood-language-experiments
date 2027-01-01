@@ -1,0 +1,17 @@
+namespace report_app
+
+/// A view of one map entry held across `touch`.
+pub fn b1_tag_across_touch(mut c: catalog.Catalog) -> u64 {
+    let v = c.tags.get_view("a")
+    c.touch()
+    if v is .Some(x) { x.len() } else { 0 }
+}
+
+/// A view of the names column held across `touch` (a supported column type, for contrast).
+pub fn b2_names_across_touch(mut c: catalog.Catalog) -> u64 {
+    let v = c.names.view_of()
+    c.touch()
+    v.len()
+}
+
+pub fn main() {}

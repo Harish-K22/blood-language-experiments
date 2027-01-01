@@ -1,0 +1,36 @@
+namespace catalog
+
+pub struct Catalog {
+    pub names: Vec<str>
+    pub stock: Vec<u64>
+    pub audit: Vec<str>
+}
+
+pub fn Catalog.empty() -> Catalog { Catalog { names: [], stock: [], audit: [] } }
+
+/// Appends an item. Writes the names and stock columns.
+pub fn Catalog.add(mut c: Catalog, move name: str, qty: u64) {
+    c.names.push(name)
+    c.stock.push(qty)
+}
+
+/// Raises item `i` by `n`. Writes only the stock column.
+pub fn Catalog.restock(mut c: Catalog, i: u64, n: u64) {
+    bump(mut c, i, n)
+}
+
+/// Appends to the audit trail. Writes only the audit column.
+pub fn Catalog.note(mut c: Catalog, move msg: str) {
+    c.audit.push(msg)
+}
+
+/// Lends the label of item `i`.
+pub fn Catalog.label(c: Catalog, i: u64) -> view str { c.names[i] }
+
+/// Reads the names column only.
+pub fn Catalog.count(c: Catalog) -> u64 { c.names.len() }
+
+/// Returns one of two inputs.
+pub fn pick(a: str, b: str, first: bool) -> view str { if first { a } else { b } }
+
+priv fn bump(mut c: Catalog, i: u64, n: u64) { c.stock[i] += n }

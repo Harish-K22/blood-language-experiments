@@ -1,0 +1,7 @@
+// before (V00)
+{"may_change": {"c": ["stock"]}, "result_borrows": []}
+// after (V06: restock also writes `names`)
+{"may_change": {"c": ["names", "stock"]}, "result_borrows": []}
+// per-function contract hash
+816580a21f7693ebe47d632804535a26ac872a99d586c7bb7ca8ac01a1ad7641
+8d1c2a84ac9138c50b9344c619dab8062ee50c9a6975c7bf1571ddc69b763232

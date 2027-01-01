@@ -1,0 +1,37 @@
+profile: wall 45.066 ms, stages 44.876 ms, 20 calls in 15 stages, unattributed 0.190 ms
+asks: 0 hit, 0 fresh, 1 stale
+rss: discover +9.8M -> read +0K -> stage +47.7M -> check +7.4M -> receipt_read +0K -> open_store +0K -> prepare +0K -> select +0K -> dispatch +9.0M -> render +3.8M
+stage                   ms      %    calls     avg ms     max ms   hits/misses       MiB    rss +/-  rss peak
+stage               25.777   57.1        1     25.777     25.777             -         -     +47.7M     67.3M
+check               10.354   22.9        1     10.354     10.354           0/1         -      +7.4M     74.5M
+catalog_read_unpack       7.280   16.1        2      3.640      7.232             -         -          -         -
+select               4.139    9.1        1      4.139      4.139             -         -        +0K     65.5M
+discover             2.559    5.6        3      0.853      1.813             -         -      +9.8M     17.7M
+dispatch             0.659    1.4        1      0.659      0.659             -         -      +9.0M     74.5M
+render               0.529    1.1        1      0.529      0.529             -         -      +3.8M     78.8M
+prepare              0.488    1.0        1      0.488      0.488             -         -        +0K     65.5M
+open_store           0.283    0.6        1      0.283      0.283             -         -        +0K     17.7M
+read                 0.064    0.1        1      0.064      0.064             -         -        +0K     17.7M
+capture_read_hash       0.032    0.0        2      0.016      0.016             -         -          -         -
+receipt_read         0.019    0.0        1      0.019      0.019             -         -        +0K     17.7M
+capture_stat         0.004    0.0        2      0.002      0.002             -         -          -         -
+store_commit         0.000    0.0        1      0.000      0.000             -         -          -         -
+receipt_write        0.000    0.0        1      0.000      0.000             -         -          -         -
+query check (ms): pool=3.847 accept=2.546 leftover=3.786 replay=0.141 lookup=0.022 proof=0.011 producer=0.000 blocks=6 pages=6 solve_depth=2
+cache: filters read=1  splices=0  folds=0  rebases=0  ordinal bytes=0
+slowest 4:
+      10.354 ms  check         query wave  (3/3 roots, 0 failed, 3 checks, 11 producers, 7 retries, 0 rebuilds)
+       1.565 ms  check         check  (7 passes, 4 unfinished (0.969 ms))
+       1.360 ms  check         access  (8 passes, 3 unfinished (0.229 ms))
+       0.104 ms  check         contract  (3 passes)
+peak rss: 78.8 MiB (82685952 B)
+
+[access] rejected live_view: cannot mutate or move `c` while view `label` borrows it (borrowed at expr 1) — finish using `label` first or `.clone()` it (report_app:report_app.s1_names_across_restock) at app/main.blood:10:5 (expr 6)
+  --> app/main.blood:10:5
+   |
+10 |     c.restock(0, 1)
+ at app/main.blood:9:17 (expr 1): `label` borrows `c` here
+ --> app/main.blood:9:17
+  |
+9 |     let label = c.names[0]
+error: 1 definition(s) refused

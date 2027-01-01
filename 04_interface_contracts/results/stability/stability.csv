@@ -1,0 +1,10 @@
+variant,workspace_path,contract_json_sha256,package_fingerprint,listing_digest,cold_check_ms
+V00,ws_a,5be03bfef3c17937,0de580cfee238c78,32bf285a7c85,46
+V00,a_much_longer_workspace_directory_name,5be03bfef3c17937,0de580cfee238c78,32bf285a7c85,37
+V00,deep/er/path/ws,5be03bfef3c17937,0de580cfee238c78,32bf285a7c85,34
+V06,ws_a,b40d41860210239e,944b5d7f198ed652,32bf285a7c85,32
+V06,a_much_longer_workspace_directory_name,b40d41860210239e,944b5d7f198ed652,32bf285a7c85,36
+V06,deep/er/path/ws,b40d41860210239e,944b5d7f198ed652,32bf285a7c85,38
+V05,ws_a,5be03bfef3c17937,0de580cfee238c78,32bf285a7c85,37
+V05,a_much_longer_workspace_directory_name,5be03bfef3c17937,0de580cfee238c78,32bf285a7c85,39
+V05,deep/er/path/ws,5be03bfef3c17937,0de580cfee238c78,32bf285a7c85,37

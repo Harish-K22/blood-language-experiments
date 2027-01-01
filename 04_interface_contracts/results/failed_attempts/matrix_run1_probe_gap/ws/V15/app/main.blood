@@ -1,0 +1,49 @@
+namespace report_app
+
+// Six independent downstream call sites. Each holds a view of one column of the catalog
+// across one call into the library, so a change in what a library function writes shows up
+// as a verdict on exactly the call sites it affects.
+
+/// S1: a label view held across `restock` (the published scenario).
+pub fn s1_names_across_restock(mut c: catalog.Catalog) -> u64 {
+    let label = c.names[0]
+    c.restock(0, 1)
+    label.len()
+}
+
+/// S2: a label view held across `note`.
+pub fn s2_names_across_note(mut c: catalog.Catalog) -> u64 {
+    let label = c.names[0]
+    c.note("x")
+    label.len()
+}
+
+/// S3: a view of the audit column held across `restock`.
+pub fn s3_audit_across_restock(mut c: catalog.Catalog) -> u64 {
+    let a = c.audit.view_of()
+    c.restock(0, 1)
+    a.len()
+}
+
+/// S4: a view of the stock column held across `note`.
+pub fn s4_stock_across_note(mut c: catalog.Catalog) -> u64 {
+    let s = c.stock.view_of()
+    c.note("x")
+    s.len()
+}
+
+/// S5: a label view held across the read-only `count`.
+pub fn s5_names_across_count(mut c: catalog.Catalog) -> u64 {
+    let label = c.names[0]
+    let n = c.count()
+    label.len() + n
+}
+
+/// S6: a returned view from `label` held across the read-only `count`.
+pub fn s6_label_view_across_count(mut c: catalog.Catalog) -> u64 {
+    let l = c.label(0)
+    let n = c.count()
+    l.len() + n
+}
+
+pub fn main() {}

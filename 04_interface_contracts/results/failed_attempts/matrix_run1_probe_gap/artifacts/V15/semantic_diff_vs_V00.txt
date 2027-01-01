@@ -1,0 +1,2 @@
+Function: catalog.Catalog.restock
+  signature.needs: [] -> ['std.sys.Clock']

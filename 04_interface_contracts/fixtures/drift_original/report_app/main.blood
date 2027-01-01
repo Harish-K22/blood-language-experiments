@@ -1,0 +1,21 @@
+namespace report_app
+
+/// Keeps a view of the label while the library helper updates the stock.
+pub fn run(mut c: catalog.Catalog, floor: u64) -> Vec<str> {
+    let out: Vec<str> = []
+    for i in 0..c.names.len() {
+        let label = c.names[i]
+        if c.stock[i] < floor {
+            c.restock(i, floor - c.stock[i])
+        }
+        out.push("$label:${c.stock[i]}")
+    }
+    out
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let c = catalog.Catalog.empty()
+    c.add("bolt", 4)
+    c.add("nut", 12)
+    for l in run(mut c, 10) { std.sys.Stdio.write_out("$l\n")? }
+}

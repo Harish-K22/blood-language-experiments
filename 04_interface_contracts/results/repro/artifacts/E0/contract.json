@@ -1,0 +1,109 @@
+{
+ "complete": true,
+ "controls_ok": true,
+ "functions": {
+  "catalog.Catalog.add": {
+   "hash": "fe08b8663331c41bec656616c9586bb7c952c5562b91cb427ab08dcd1a89cda4",
+   "name": "catalog.Catalog.add",
+   "ownership": {
+    "may_change": {
+     "c": [
+      "names",
+      "stock"
+     ]
+    },
+    "result_borrows": []
+   },
+   "signature": {
+    "fails": [],
+    "from": null,
+    "needs": [],
+    "params": [
+     {
+      "mode": "mut",
+      "name": "c",
+      "type": "Catalog"
+     },
+     {
+      "mode": "move",
+      "name": "name",
+      "type": "str"
+     },
+     {
+      "mode": "",
+      "name": "qty",
+      "type": "u64"
+     }
+    ],
+    "ret": null
+   },
+   "signature_only_hash": "35852f70b04ec425da47f0a268ccb08f911ba853ced46db40abec2025ee696bf"
+  },
+  "catalog.Catalog.empty": {
+   "hash": "76212ab31be1d98558c7fc6c8994084d72c1e048e145e38449f567579191e472",
+   "name": "catalog.Catalog.empty",
+   "ownership": {
+    "may_change": {},
+    "result_borrows": []
+   },
+   "signature": {
+    "fails": [],
+    "from": null,
+    "needs": [],
+    "params": [],
+    "ret": "Catalog"
+   },
+   "signature_only_hash": "71f21b23186c817ac95293e3db4a354dff6f0d57f9e53923ba51a0da8e1b6719"
+  },
+  "catalog.Catalog.restock": {
+   "hash": "816580a21f7693ebe47d632804535a26ac872a99d586c7bb7ca8ac01a1ad7641",
+   "name": "catalog.Catalog.restock",
+   "ownership": {
+    "may_change": {
+     "c": [
+      "stock"
+     ]
+    },
+    "result_borrows": []
+   },
+   "signature": {
+    "fails": [],
+    "from": null,
+    "needs": [],
+    "params": [
+     {
+      "mode": "mut",
+      "name": "c",
+      "type": "Catalog"
+     },
+     {
+      "mode": "",
+      "name": "i",
+      "type": "u64"
+     },
+     {
+      "mode": "",
+      "name": "n",
+      "type": "u64"
+     }
+    ],
+    "ret": null
+   },
+   "signature_only_hash": "7ac7dae175cee874ee0d8a2ae4819d09004566d0602303ba7eac86476be037a6"
+  }
+ },
+ "lib_compiles": true,
+ "package_fingerprint": "d684d9742cdca1fb70d2e993e7fd57472c2da998839c19f1524940d801f75b09",
+ "probe_count": 6,
+ "probe_invalid": {},
+ "probe_refusals": {
+  "w_catalog_Catalog_add_c_names": "live_view",
+  "w_catalog_Catalog_add_c_stock": "live_view",
+  "w_catalog_Catalog_restock_c_stock": "live_view"
+ },
+ "problems": [],
+ "schema": "blood-iface-contract/1",
+ "signature_only_fingerprint": "838d35a15ad2390992abbfacd3418573cd7465f6457aab8707663ba92ba7bde7",
+ "source_of_ownership_facts": "blood check verdicts on generated probe functions (compiler-as-oracle)",
+ "unsupported": []
+}

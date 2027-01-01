@@ -1,0 +1,107 @@
+{
+ "facts": {
+  "blood": "blood 0.0.28 (#de7e0ab5, store vintage #b6a0044a)",
+  "rustc": "rustc 1.75.0 (82e1608df 2023-12-21) (built from a source tarball)",
+  "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0",
+  "clang": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+  "python": "Python 3.12.3",
+  "loadavg_start": 2.61474609375,
+  "cpus": 16,
+  "cpu": "AMD Ryzen 7 5800H with Radeon Graphics",
+  "kernel": "5.15.167.4-microsoft-standard-WSL2",
+  "summary": {
+   "V00": {
+    "identical_contract_json": true,
+    "identical_fingerprint": true,
+    "identical_listing_digest": true
+   },
+   "V06": {
+    "identical_contract_json": true,
+    "identical_fingerprint": true,
+    "identical_listing_digest": true
+   },
+   "V05": {
+    "identical_contract_json": true,
+    "identical_fingerprint": true,
+    "identical_listing_digest": true
+   },
+   "V06_differs_from_V00": true,
+   "V05_equals_V00": true
+  },
+  "loadavg_end": 3.35693359375
+ },
+ "rows": [
+  {
+   "variant": "V00",
+   "workspace_path": "ws_a",
+   "contract_json_sha256": "5be03bfef3c17937",
+   "package_fingerprint": "0de580cfee238c78",
+   "listing_digest": "32bf285a7c85",
+   "cold_check_ms": 46
+  },
+  {
+   "variant": "V00",
+   "workspace_path": "a_much_longer_workspace_directory_name",
+   "contract_json_sha256": "5be03bfef3c17937",
+   "package_fingerprint": "0de580cfee238c78",
+   "listing_digest": "32bf285a7c85",
+   "cold_check_ms": 37
+  },
+  {
+   "variant": "V00",
+   "workspace_path": "deep/er/path/ws",
+   "contract_json_sha256": "5be03bfef3c17937",
+   "package_fingerprint": "0de580cfee238c78",
+   "listing_digest": "32bf285a7c85",
+   "cold_check_ms": 34
+  },
+  {
+   "variant": "V06",
+   "workspace_path": "ws_a",
+   "contract_json_sha256": "b40d41860210239e",
+   "package_fingerprint": "944b5d7f198ed652",
+   "listing_digest": "32bf285a7c85",
+   "cold_check_ms": 32
+  },
+  {
+   "variant": "V06",
+   "workspace_path": "a_much_longer_workspace_directory_name",
+   "contract_json_sha256": "b40d41860210239e",
+   "package_fingerprint": "944b5d7f198ed652",
+   "listing_digest": "32bf285a7c85",
+   "cold_check_ms": 36
+  },
+  {
+   "variant": "V06",
+   "workspace_path": "deep/er/path/ws",
+   "contract_json_sha256": "b40d41860210239e",
+   "package_fingerprint": "944b5d7f198ed652",
+   "listing_digest": "32bf285a7c85",
+   "cold_check_ms": 38
+  },
+  {
+   "variant": "V05",
+   "workspace_path": "ws_a",
+   "contract_json_sha256": "5be03bfef3c17937",
+   "package_fingerprint": "0de580cfee238c78",
+   "listing_digest": "32bf285a7c85",
+   "cold_check_ms": 37
+  },
+  {
+   "variant": "V05",
+   "workspace_path": "a_much_longer_workspace_directory_name",
+   "contract_json_sha256": "5be03bfef3c17937",
+   "package_fingerprint": "0de580cfee238c78",
+   "listing_digest": "32bf285a7c85",
+   "cold_check_ms": 39
+  },
+  {
+   "variant": "V05",
+   "workspace_path": "deep/er/path/ws",
+   "contract_json_sha256": "5be03bfef3c17937",
+   "package_fingerprint": "0de580cfee238c78",
+   "listing_digest": "32bf285a7c85",
+   "cold_check_ms": 37
+  }
+ ]
+}

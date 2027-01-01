@@ -1,0 +1,20 @@
+namespace probes
+
+pub fn w_catalog_Catalog_touch_c_names(mut c: catalog.Catalog) -> u64 {
+    let v = c.names.view_of()
+    catalog.Catalog.touch(mut c)
+    v.len()
+}
+
+pub fn ctl_positive(mut c: catalog.Catalog) -> u64 {
+    let v = c.names.view_of()
+    c.names.clear()
+    v.len()
+}
+
+pub fn ctl_negative(mut c: catalog.Catalog) -> u64 {
+    let v = c.names.view_of()
+    v.len()
+}
+
+pub fn main() {}

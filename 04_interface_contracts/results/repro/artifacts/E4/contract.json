@@ -1,0 +1,143 @@
+{
+ "complete": true,
+ "controls_ok": true,
+ "functions": {
+  "catalog.Catalog.add": {
+   "hash": "fe08b8663331c41bec656616c9586bb7c952c5562b91cb427ab08dcd1a89cda4",
+   "name": "catalog.Catalog.add",
+   "ownership": {
+    "may_change": {
+     "c": [
+      "names",
+      "stock"
+     ]
+    },
+    "result_borrows": []
+   },
+   "signature": {
+    "fails": [],
+    "from": null,
+    "needs": [],
+    "params": [
+     {
+      "mode": "mut",
+      "name": "c",
+      "type": "Catalog"
+     },
+     {
+      "mode": "move",
+      "name": "name",
+      "type": "str"
+     },
+     {
+      "mode": "",
+      "name": "qty",
+      "type": "u64"
+     }
+    ],
+    "ret": null
+   },
+   "signature_only_hash": "35852f70b04ec425da47f0a268ccb08f911ba853ced46db40abec2025ee696bf"
+  },
+  "catalog.Catalog.empty": {
+   "hash": "76212ab31be1d98558c7fc6c8994084d72c1e048e145e38449f567579191e472",
+   "name": "catalog.Catalog.empty",
+   "ownership": {
+    "may_change": {},
+    "result_borrows": []
+   },
+   "signature": {
+    "fails": [],
+    "from": null,
+    "needs": [],
+    "params": [],
+    "ret": "Catalog"
+   },
+   "signature_only_hash": "71f21b23186c817ac95293e3db4a354dff6f0d57f9e53923ba51a0da8e1b6719"
+  },
+  "catalog.Catalog.restock": {
+   "hash": "8d1c2a84ac9138c50b9344c619dab8062ee50c9a6975c7bf1571ddc69b763232",
+   "name": "catalog.Catalog.restock",
+   "ownership": {
+    "may_change": {
+     "c": [
+      "names",
+      "stock"
+     ]
+    },
+    "result_borrows": []
+   },
+   "signature": {
+    "fails": [],
+    "from": null,
+    "needs": [],
+    "params": [
+     {
+      "mode": "mut",
+      "name": "c",
+      "type": "Catalog"
+     },
+     {
+      "mode": "",
+      "name": "i",
+      "type": "u64"
+     },
+     {
+      "mode": "",
+      "name": "n",
+      "type": "u64"
+     }
+    ],
+    "ret": null
+   },
+   "signature_only_hash": "7ac7dae175cee874ee0d8a2ae4819d09004566d0602303ba7eac86476be037a6"
+  },
+  "catalog.Catalog.tidy": {
+   "hash": "300e7942aa9dbb163bbaccb2d520dbbb0bc2143d19142034e1756115ddfb008b",
+   "name": "catalog.Catalog.tidy",
+   "ownership": {
+    "may_change": {
+     "c": [
+      "names"
+     ]
+    },
+    "result_borrows": []
+   },
+   "signature": {
+    "fails": [],
+    "from": null,
+    "needs": [],
+    "params": [
+     {
+      "mode": "mut",
+      "name": "c",
+      "type": "Catalog"
+     },
+     {
+      "mode": "",
+      "name": "i",
+      "type": "u64"
+     }
+    ],
+    "ret": null
+   },
+   "signature_only_hash": "9effc4e41673564c203afd11a3bf77b0ed0597b5c399e14064d335904fa52bbd"
+  }
+ },
+ "lib_compiles": true,
+ "package_fingerprint": "8082d3715ed8e0335c1c0ba042d76508b4cc4a82207cab5ce4695cef45fcd8ce",
+ "probe_count": 9,
+ "probe_invalid": {},
+ "probe_refusals": {
+  "w_catalog_Catalog_add_c_names": "live_view",
+  "w_catalog_Catalog_add_c_stock": "live_view",
+  "w_catalog_Catalog_restock_c_names": "live_view",
+  "w_catalog_Catalog_restock_c_stock": "live_view",
+  "w_catalog_Catalog_tidy_c_names": "live_view"
+ },
+ "problems": [],
+ "schema": "blood-iface-contract/1",
+ "signature_only_fingerprint": "14e1fe3f46ad455aafc9c696b65aa2b33b4e1e4e37dff8b3cc9aa1f7cf111524",
+ "source_of_ownership_facts": "blood check verdicts on generated probe functions (compiler-as-oracle)",
+ "unsupported": []
+}

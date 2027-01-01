@@ -1,0 +1,2 @@
+Function: catalog.Catalog.restock
+  signature.params: [{'mode': 'mut', 'name': 'c', 'type': 'Catalog'}, {'mode': '', 'name': 'i', 'type': 'u64'}, {'mode': '', 'name': 'n', 'type': 'u64'}] -> [{'mode': 'mut', 'name': 'c', 'type': 'Catalog'}, {'mode': '', 'name': 'i', 'type': 'u64'}, {'mode': '', 'name': 'n', 'type': 'u32'}]

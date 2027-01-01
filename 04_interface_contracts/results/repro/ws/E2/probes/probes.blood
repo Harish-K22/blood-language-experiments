@@ -1,0 +1,50 @@
+namespace probes
+
+pub fn w_catalog_Catalog_add_c_names(mut c: catalog.Catalog) -> u64 {
+    let v = c.names.view_of()
+    catalog.Catalog.add(mut c, "x", 0)
+    v.len()
+}
+
+pub fn w_catalog_Catalog_add_c_stock(mut c: catalog.Catalog) -> u64 {
+    let v = c.stock.view_of()
+    catalog.Catalog.add(mut c, "x", 0)
+    v.len()
+}
+
+pub fn w_catalog_Catalog_add_c_audit(mut c: catalog.Catalog) -> u64 {
+    let v = c.audit.view_of()
+    catalog.Catalog.add(mut c, "x", 0)
+    v.len()
+}
+
+pub fn w_catalog_Catalog_restock_c_names(mut c: catalog.Catalog) -> u64 {
+    let v = c.names.view_of()
+    catalog.Catalog.restock(mut c, 0, 0)
+    v.len()
+}
+
+pub fn w_catalog_Catalog_restock_c_stock(mut c: catalog.Catalog) -> u64 {
+    let v = c.stock.view_of()
+    catalog.Catalog.restock(mut c, 0, 0)
+    v.len()
+}
+
+pub fn w_catalog_Catalog_restock_c_audit(mut c: catalog.Catalog) -> u64 {
+    let v = c.audit.view_of()
+    catalog.Catalog.restock(mut c, 0, 0)
+    v.len()
+}
+
+pub fn ctl_positive(mut c: catalog.Catalog) -> u64 {
+    let v = c.names.view_of()
+    c.names.clear()
+    v.len()
+}
+
+pub fn ctl_negative(mut c: catalog.Catalog) -> u64 {
+    let v = c.names.view_of()
+    v.len()
+}
+
+pub fn main() {}

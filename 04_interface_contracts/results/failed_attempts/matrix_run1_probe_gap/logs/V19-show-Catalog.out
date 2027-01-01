@@ -1,0 +1,6 @@
+1 | namespace catalog;
+2 | pub struct Catalog {
+3 |     pub names: Vec<str>
+4 |     pub stock: Vec<u64>
+5 |     pub audit: Vec<str>
+6 | }

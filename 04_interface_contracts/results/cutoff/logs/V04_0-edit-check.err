@@ -1,0 +1,31 @@
+profile: wall 21.792 ms, stages 21.588 ms, 23 calls in 18 stages, unattributed 0.204 ms
+asks: 0 hit, 0 fresh, 1 stale
+rss: discover +9.7M -> read +0K -> stage +13.4M -> check +6.8M -> receipt_read +0K -> checkout_publish +0K -> open_store +0K -> prepare +0K -> select +0K -> dispatch +11.0M -> render -72K
+stage                   ms      %    calls     avg ms     max ms   hits/misses       MiB    rss +/-  rss peak
+check               10.954   50.2        1     10.954     10.954           0/1         -      +6.8M     39.6M
+stage                4.934   22.6        1      4.934      4.934             -         -     +13.4M     33.3M
+discover             2.787   12.7        3      0.929      2.023             -         -      +9.7M     17.9M
+receipt_write        0.723    3.3        1      0.723      0.723             -       0.0          -         -
+dispatch             0.645    2.9        1      0.645      0.645             -         -     +11.0M     42.3M
+checkout_publish       0.417    1.9        1      0.417      0.417             -       0.0        +0K     42.3M
+open_store           0.313    1.4        1      0.313      0.313             -         -        +0K     17.9M
+render               0.259    1.1        1      0.259      0.259             -         -       -72K     42.3M
+prepare              0.184    0.8        1      0.184      0.184             -         -        +0K     31.3M
+store_commit         0.179    0.8        1      0.179      0.179             -         -          -         -
+publish_catalog       0.173    0.7        2      0.086      0.125             -         -          -         -
+select               0.101    0.4        1      0.101      0.101             -         -        +0K     31.3M
+publish_text         0.075    0.3        1      0.075      0.075             -         -          -         -
+read                 0.067    0.3        1      0.067      0.067             -         -        +0K     17.9M
+catalog_read_unpack       0.052    0.2        1      0.052      0.052             -         -          -         -
+capture_read_hash       0.035    0.1        2      0.017      0.020             -         -          -         -
+receipt_read         0.020    0.0        1      0.020      0.020             -         -        +0K     17.9M
+capture_stat         0.004    0.0        2      0.002      0.002             -         -          -         -
+query check (ms): pool=1.465 accept=0.769 leftover=8.568 replay=0.142 lookup=0.000 proof=0.007 producer=0.000 blocks=5 pages=5 solve_depth=1
+cache: filters read=0  splices=0  folds=0  rebases=0  ordinal bytes=130
+slowest 4:
+      10.954 ms  check         query wave  (1/1 roots, 0 failed, 1 checks, 3 producers, 4 retries, 0 rebuilds)
+       0.436 ms  check         check  (5 passes, 4 unfinished (0.219 ms))
+       0.353 ms  check         access  (1 pass)
+       0.101 ms  check         contract  (1 pass)
+peak rss: 42.3 MiB (44457984 B)
+

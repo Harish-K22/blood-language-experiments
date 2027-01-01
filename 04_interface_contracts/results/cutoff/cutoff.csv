@@ -1,0 +1,29 @@
+id,rep,title,contract_changes_hyp,producers,checks,retries,rebuilds,verdict,wall_ms
+V01,0,whitespace and comment changes,False,0,0,0,0,ok,18
+V01,1,whitespace and comment changes,False,0,0,0,0,ok,11
+V02,0,local variable introduced/renamed,False,3,1,4,0,ok,24
+V02,1,local variable introduced/renamed,False,3,1,4,0,ok,15
+V03,0,internal arithmetic refactor (`+=` becomes `x = x + n`),False,0,0,0,0,ok,11
+V03,1,internal arithmetic refactor (`+=` becomes `x = x + n`),False,0,0,0,0,ok,12
+V04,0,reorder independent operations in `add`,False,3,1,4,0,ok,25
+V04,1,reorder independent operations in `add`,False,3,1,4,0,ok,15
+V05,0,extract existing logic into a private helper,False,8,2,6,0,ok,73
+V05,1,extract existing logic into a private helper,False,8,2,6,0,ok,43
+V12,0,add an unrelated private function,False,3,1,6,0,ok,50
+V12,1,add an unrelated private function,False,3,1,6,0,ok,41
+V06,0,restock also writes `names` (the published E1),True,5,1,5,0,refused,29
+V06,1,restock also writes `names` (the published E1),True,5,1,5,0,refused,26
+V07,0,restock no longer writes `stock` (removed mutation),True,5,1,4,0,ok,18
+V07,1,restock no longer writes `stock` (removed mutation),True,5,1,4,0,ok,16
+V08,0,restock writes `names` through one private helper,True,8,2,7,0,refused,47
+V08,1,restock writes `names` through one private helper,True,8,2,7,0,refused,43
+V09,0,restock writes `names` through two nested private helpers,True,11,3,7,0,refused,49
+V09,1,restock writes `names` through two nested private helpers,True,11,3,7,0,refused,43
+V13,0,a different public function (`note`) also writes `names`,True,5,1,7,0,refused,29
+V13,1,a different public function (`note`) also writes `names`,True,5,1,7,0,refused,27
+V16,0,restock writes `names` only on a rare data-dependent branch,True,5,1,6,0,refused,27
+V16,1,restock writes `names` only on a rare data-dependent branch,True,5,1,6,0,refused,28
+V17,0,restock writes `names` on a branch that can never run (`if false`),True,5,1,5,0,refused,25
+V17,1,restock writes `names` on a branch that can never run (`if false`),True,5,1,5,0,refused,25
+V18,0,note also writes `stock`,True,5,1,7,0,refused,26
+V18,1,note also writes `stock`,True,5,1,7,0,refused,27

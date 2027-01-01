@@ -1,0 +1,10 @@
+#!/bin/bash
+case " $* " in *" check "*) ;; *) exec "$REAL_BLOOD" "$@" ;; esac
+out=$("$REAL_BLOOD" "$@" 2>&1); rc=$?
+case "$SHIM_MODE" in
+  silent_ok)    echo "ok: check"; exit 0 ;;
+  garbage)      echo "Segmentation fault (core dumped)"; exit 139 ;;
+  miscount)     echo "$out" | sed -E 's/error: ([0-9]+) definition\(s\) refused/error: 999 definition(s) refused/'; exit $rc ;;
+  drop_control) echo "$out" | grep -v "ctl_positive"; exit $rc ;;
+  *)            echo "$out"; exit $rc ;;
+esac

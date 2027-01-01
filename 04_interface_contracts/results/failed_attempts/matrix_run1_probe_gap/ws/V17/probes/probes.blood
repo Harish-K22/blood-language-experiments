@@ -1,0 +1,50 @@
+namespace probes
+
+pub fn o_catalog_Catalog_label_c(mut c: catalog.Catalog) -> u64 {
+    let r = catalog.Catalog.label(c, 0)
+    c.names.clear()
+    r.len()
+}
+
+pub fn w_catalog_Catalog_restock_c_names(mut c: catalog.Catalog) -> u64 {
+    let v = c.names.view_of()
+    catalog.Catalog.restock(mut c, 0, 0)
+    v.len()
+}
+
+pub fn w_catalog_Catalog_restock_c_stock(mut c: catalog.Catalog) -> u64 {
+    let v = c.stock.view_of()
+    catalog.Catalog.restock(mut c, 0, 0)
+    v.len()
+}
+
+pub fn w_catalog_Catalog_restock_c_audit(mut c: catalog.Catalog) -> u64 {
+    let v = c.audit.view_of()
+    catalog.Catalog.restock(mut c, 0, 0)
+    v.len()
+}
+
+pub fn o_catalog_pick_a(mut a: str, mut b: str) -> u64 {
+    let r = catalog.pick(a, b, true)
+    a.push("!")
+    r.len()
+}
+
+pub fn o_catalog_pick_b(mut a: str, mut b: str) -> u64 {
+    let r = catalog.pick(a, b, true)
+    b.push("!")
+    r.len()
+}
+
+pub fn ctl_positive(mut c: catalog.Catalog) -> u64 {
+    let v = c.names.view_of()
+    c.names.clear()
+    v.len()
+}
+
+pub fn ctl_negative(mut c: catalog.Catalog) -> u64 {
+    let v = c.names.view_of()
+    v.len()
+}
+
+pub fn main() {}

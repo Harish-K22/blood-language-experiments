@@ -1,0 +1,10 @@
+pre-fix module, changed `unsupported` metadata:
+  fingerprints differ : True
+  semantic diff events: 0  <- the defect: hashed change, empty diff
+fixed module, same change:
+  fingerprints differ : True
+  semantic diff events: 1
+Function: catalog.Catalog.touch
+  parts the probes could not assess (unsupported):
+      {"field":"tags","param":"c","why":"column type Map<str, str> not probed"}
+    + {"field":"extra","param":"c","why":"column type X not probed"}

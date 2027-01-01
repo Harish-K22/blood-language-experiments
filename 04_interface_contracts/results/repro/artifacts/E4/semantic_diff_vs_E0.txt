@@ -1,0 +1,6 @@
+Function: catalog.Catalog.restock
+  may change parameter `c` (fields):
+      stock
+    + names
+Function: catalog.Catalog.tidy
+  + public function added

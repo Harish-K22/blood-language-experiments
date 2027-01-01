@@ -1,0 +1,4 @@
+Function: catalog.Catalog.note
+  may change parameter `c` (fields):
+      audit
+    + names
